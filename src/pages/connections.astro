@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ConnectionsGraph from '@/components/ConnectionsGraph';
+import { buildGraphElements } from '@/lib/build-graph-elements';
+
+const elements = buildGraphElements({
+  characters: (await getCollection('characters')).map((c) => ({ id: c.id, name: c.data.name })),
+  quests: (await getCollection('quests')).map((q) => ({ id: q.id, title: q.data.title, version: q.data.version.id })),
+  foreshadows: (await getCollection('foreshadows')).map((f) => ({
+    id: f.id, title: f.data.title,
+    questIds: [...f.data.plantedAt, ...f.data.revealedAt].map((p) => p.quest.id),
+    characterIds: f.data.characters.map((c) => c.id),
+  })),
+});
+---
+<BaseLayout title="关联网络">
+  <div class="px-6 pt-6">
+    <h1 class="text-2xl font-semibold text-gold">人物 · 任务 · 伏笔 关联网络</h1>
+    <p class="mt-1 text-sm text-white/60">金色=人物 · 蓝色=任务 · 红色=伏笔，点击节点跳转</p>
+  </div>
+  <ConnectionsGraph client:only="react" elements={elements} />
+</BaseLayout>

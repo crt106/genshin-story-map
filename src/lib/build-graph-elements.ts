@@ -1,0 +1,26 @@
+import type { ElementDefinition } from 'cytoscape';
+
+export interface GraphInput {
+  characters: Array<{ id: string; name: string }>;
+  foreshadows: Array<{ id: string; title: string; questIds: string[]; characterIds: string[] }>;
+  quests: Array<{ id: string; title: string; version: string }>;
+}
+
+export function buildGraphElements(input: GraphInput): ElementDefinition[] {
+  const els: ElementDefinition[] = [];
+  const questSet = new Set(input.quests.map((q) => q.id));
+  const charSet = new Set(input.characters.map((c) => c.id));
+
+  for (const c of input.characters)
+    els.push({ data: { id: `c-${c.id}`, label: c.name, kind: 'character', href: `/characters/${c.id}` } });
+  for (const q of input.quests)
+    els.push({ data: { id: `q-${q.id}`, label: q.title, kind: 'quest', href: `/versions/${q.version}#${q.id}` } });
+  for (const f of input.foreshadows) {
+    els.push({ data: { id: `f-${f.id}`, label: f.title, kind: 'foreshadow', href: '/connections' } });
+    for (const qid of f.questIds) if (questSet.has(qid))
+      els.push({ data: { id: `e-${f.id}-${qid}`, source: `f-${f.id}`, target: `q-${qid}` } });
+    for (const cid of f.characterIds) if (charSet.has(cid))
+      els.push({ data: { id: `e-${f.id}-${cid}`, source: `f-${f.id}`, target: `c-${cid}` } });
+  }
+  return els;
+}
