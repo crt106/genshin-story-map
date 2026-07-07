@@ -5,12 +5,24 @@ const Ctx = createContext<{ show: boolean; toggle: () => void }>({ show: false, 
 
 export function SpoilerProvider({ children }: { children: ReactNode }) {
   const [show, setShow] = useState(() =>
-    typeof localStorage !== 'undefined' && localStorage.getItem(KEY) === '1');
+    typeof document !== 'undefined' &&
+    (document.documentElement.dataset.showSpoilers ??
+      (localStorage.getItem(KEY) === '1' ? '1' : '0')) === '1');
   useEffect(() => {
-    localStorage.setItem(KEY, show ? '1' : '0');
-    document.documentElement.dataset.showSpoilers = show ? '1' : '0';
-  }, [show]);
-  return <Ctx.Provider value={{ show, toggle: () => setShow((s) => !s) }}>{children}</Ctx.Provider>;
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      setShow(root.dataset.showSpoilers === '1');
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ['data-show-spoilers'] });
+    return () => observer.disconnect();
+  }, []);
+  const toggle = () => {
+    const next = document.documentElement.dataset.showSpoilers === '1' ? '0' : '1';
+    localStorage.setItem(KEY, next);
+    document.documentElement.dataset.showSpoilers = next;
+    setShow(next === '1');
+  };
+  return <Ctx.Provider value={{ show, toggle }}>{children}</Ctx.Provider>;
 }
 
 export const useSpoiler = () => useContext(Ctx);

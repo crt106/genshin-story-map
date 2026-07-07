@@ -38,6 +38,9 @@ const nav = [
           localStorage.setItem('showSpoilers', on ? '1' : '0');
           sync();
         });
+        new MutationObserver(sync).observe(document.documentElement, {
+          attributes: true, attributeFilter: ['data-show-spoilers'],
+        });
       })();
     </script>
     <main class="relative z-10" data-pagefind-body>

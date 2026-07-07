@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { SpoilerProvider, SpoilerToggle, Spoilered } from '@/components/spoiler';
 
 const App = () => (
@@ -11,7 +11,10 @@ const App = () => (
 );
 
 describe('剧透开关', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    delete document.documentElement.dataset.showSpoilers;
+  });
 
   it('默认模糊剧透内容，普通内容不模糊', () => {
     render(<App />);
@@ -31,5 +34,14 @@ describe('剧透开关', () => {
     localStorage.setItem('showSpoilers', '1');
     render(<App />);
     expect(screen.getByText('剧透内容').parentElement).not.toHaveClass('spoiler-blur');
+  });
+
+  it('外部修改 data-show-spoilers 为 0 时重新模糊剧透内容', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('switch'));
+    expect(screen.getByText('剧透内容').parentElement).not.toHaveClass('spoiler-blur');
+    document.documentElement.dataset.showSpoilers = '0';
+    await waitFor(() =>
+      expect(screen.getByText('剧透内容').parentElement).toHaveClass('spoiler-blur'));
   });
 });
