@@ -15,13 +15,19 @@ export default function VersionCanvas({ quests }: { quests: CanvasQuestData[] })
   const onNodeClick = useCallback((_: unknown, node: Node) =>
     setSelected(node.data as unknown as CanvasQuestData), []);
 
+  // 分支节点通过锚点下方的 'down' handle 垂直引出，避免绕过卡片右侧
+  const branchIds = new Set(nodes.filter((n) => n.type === 'branch').map((n) => n.id));
+
   return (
     <SpoilerProvider>
       <div className="absolute left-4 top-4 z-20"><SpoilerToggle /></div>
       <div className="h-[calc(100vh-120px)] w-full">
         <ReactFlow
           nodes={nodes}
-          edges={edges.map((e) => ({ ...e, type: 'smoothstep', style: edgeStyle }))}
+          edges={edges.map((e) => ({
+            ...e, type: 'smoothstep', style: edgeStyle,
+            ...(branchIds.has(e.target) ? { sourceHandle: 'down' } : {}),
+          }))}
           nodeTypes={nodeTypes}
           nodesDraggable={false} nodesConnectable={false} elementsSelectable
           fitView minZoom={0.2} maxZoom={1.5}
