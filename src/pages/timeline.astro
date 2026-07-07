@@ -13,18 +13,21 @@ const withVideos = await Promise.all(versions.map(async (v) => ({
 })));
 ---
 <BaseLayout title="剧情总览">
-  <div class="mx-auto max-w-5xl px-6 py-10">
-    <h1 class="text-3xl font-semibold text-gold">剧情总览</h1>
-    <div class="mt-8 border-l border-white/25 pl-8">
+  <div class="mx-auto max-w-5xl px-8 py-12">
+    <h1 class="text-3xl font-semibold tracking-widest text-gold">剧情总览</h1>
+    <p class="gi-subtitle mt-1.5 text-sm opacity-80">按版本上线顺序排列 · 点击版本进入游玩顺序画布</p>
+    <div class="relative mt-10 pl-12">
+      <span class="gi-axis" aria-hidden="true"></span>
       {withVideos.map(({ v, pv, demos }) => (
-        <section class="relative mb-12">
-          <span class="absolute -left-[41px] top-2 h-2.5 w-2.5 rotate-45 bg-gold"></span>
-          <a href={`/versions/${v.id}`} class="title-bar glow-hover inline-block rounded px-4 py-2">
-            <span class="text-lg font-semibold">{v.id} {v.data.name}</span>
-            <span class="ml-2 text-xs text-[#8a7a55]">{v.data.chapter} · {v.data.releaseDate.toISOString().slice(0, 10)}</span>
+        <section class="relative mb-14">
+          <span class="gi-axis-node top-[14px] -left-[53px]" aria-hidden="true"></span>
+          <span class="gi-axis-stub top-[19.5px] -left-[46px] w-11" aria-hidden="true"></span>
+          <a href={`/versions/${v.id}`} class="title-bar glow-hover inline-flex items-baseline gap-3 px-5 py-2.5">
+            <span class="text-lg font-semibold tracking-wide">{v.id} {v.data.name}</span>
+            <span class="relative z-10 text-xs text-[#9a8a64]">{v.data.chapter} · {v.data.releaseDate.toISOString().slice(0, 10)}</span>
           </a>
           {(pv.length > 0 || demos.length > 0) && (
-            <div class="mt-3 flex gap-3 overflow-x-auto pb-2">
+            <div class="mt-4 flex gap-4 overflow-x-auto pb-2">
               {pv.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="版本PV" spoiler={video.data.spoiler} />)}
               {demos.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="角色演示" spoiler={video.data.spoiler} />)}
             </div>

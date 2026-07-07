@@ -3,15 +3,17 @@ interface Props { bv: string; title?: string; cover?: string; label: string; spo
 const { bv, title, cover, label, spoiler = false } = Astro.props;
 ---
 <a href={`https://www.bilibili.com/video/${bv}`} target="_blank" rel="noreferrer"
-   class="card-corners glow-hover block w-56 shrink-0 p-1.5">
-  <span class="corner-b"></span>
+   class="glow-hover block w-60 shrink-0">
   <div class={spoiler ? 'spoiler-blur' : ''}>
-    {cover
-      ? <img src={cover} alt={title ?? label} class="h-32 w-full rounded-sm object-cover" loading="lazy" />
-      : <div class="flex h-32 w-full items-center justify-center rounded-sm bg-white/10 text-3xl text-white/25">▶</div>}
-    <div class="title-bar mt-1 rounded-sm px-2 py-1.5 text-xs">
-      <span class="rounded bg-gold px-1 py-0.5 text-[10px] text-white">{label}</span>
-      <span class="ml-1 font-semibold">{title ?? bv}</span>
+    <div class="gi-frame p-1.5">
+      <span class="corner-b"></span>
+      {cover
+        ? <img src={cover} alt={title ?? label} class="gi-media h-[135px] w-full object-cover" loading="lazy" />
+        : <div class="gi-media gi-placeholder flex h-[135px] w-full items-center justify-center text-3xl">▶</div>}
+    </div>
+    <div class="title-bar mx-1.5 flex items-center gap-1.5 px-2.5 py-1.5 text-xs">
+      <span class="gi-badge shrink-0">{label}</span>
+      <span class="relative z-10 truncate font-semibold">{title ?? bv}</span>
     </div>
   </div>
 </a>

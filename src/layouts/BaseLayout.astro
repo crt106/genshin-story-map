@@ -15,12 +15,15 @@ const nav = [
     <script is:inline>document.documentElement.dataset.showSpoilers = localStorage.getItem('showSpoilers') === '1' ? '1' : '0';</script>
   </head>
   <body class="bg-teyvat text-white font-sans">
-    <header class="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4 backdrop-blur-sm bg-white/5">
-      <a href="/" class="text-lg font-semibold text-gold">提瓦特旅行历程</a>
-      <nav class="flex flex-wrap gap-4 text-sm text-white/80">
-        {nav.map(([href, label]) => <a href={href} class="hover:text-gold">{label}</a>)}
+    <div class="gi-streaks" aria-hidden="true"><span></span><span></span><span></span></div>
+    <header class="gi-header flex flex-wrap items-center gap-x-7 gap-y-2 px-7 py-3.5">
+      <a href="/" class="flex items-center gap-2 text-lg font-semibold tracking-wider text-gold">
+        <span class="text-sm opacity-80">✦</span>提瓦特旅行历程
+      </a>
+      <nav class="flex flex-wrap gap-5 text-sm">
+        {nav.map(([href, label]) => <a href={href} class="nav-link">{label}</a>)}
       </nav>
-      <button id="spoiler-toggle" role="switch" class="title-bar glow-hover ml-auto rounded px-3 py-1.5 text-sm font-semibold"></button>
+      <button id="spoiler-toggle" role="switch" class="title-bar glow-hover ml-auto px-3.5 py-1.5 text-sm font-semibold"></button>
     </header>
     <script is:inline>
       (function () {

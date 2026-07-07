@@ -17,13 +17,13 @@ const prev = allVersions[idx - 1]; const next = allVersions[idx + 1];
 ---
 <BaseLayout title={`${version.id} ${version.data.name}`}>
   <div class="relative">
-    <div class="pointer-events-none absolute inset-x-0 top-2 z-20 flex items-center justify-center gap-6">
-      {prev && <a class="pointer-events-auto text-2xl text-white/60 hover:text-gold" href={`/versions/${prev.id}`}>❮</a>}
-      <div class="title-bar pointer-events-auto rounded px-6 py-2 text-center">
-        <span class="font-semibold">{version.id} {version.data.name}</span>
-        <span class="ml-2 text-xs text-[#8a7a55]">{version.data.chapter}</span>
+    <div class="pointer-events-none absolute inset-x-0 top-3 z-20 flex items-start justify-center gap-8">
+      {prev && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={`/versions/${prev.id}`} title={`${prev.id} ${prev.data.name}`}>❮</a>}
+      <div class="gi-tab pointer-events-auto min-w-64">
+        <div class="text-base font-semibold tracking-widest">{version.id} {version.data.name}</div>
+        <div class="mt-0.5 text-xs text-[#9a8a64]">{version.data.chapter}</div>
       </div>
-      {next && <a class="pointer-events-auto text-2xl text-white/60 hover:text-gold" href={`/versions/${next.id}`}>❯</a>}
+      {next && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={`/versions/${next.id}`} title={`${next.id} ${next.data.name}`}>❯</a>}
     </div>
     <VersionCanvas client:only="react" quests={quests} />
     <div class="sr-only">

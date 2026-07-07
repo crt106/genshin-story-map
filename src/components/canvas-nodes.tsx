@@ -3,21 +3,23 @@ import type { CanvasQuestData } from '@/lib/canvas-types';
 
 export function ArchonQuestNode({ data }: { data: CanvasQuestData }) {
   return (
-    <div className="card-corners glow-hover w-[480px] cursor-pointer p-2">
-      <span className="corner-b" />
-      {data.cover ? (
-        <img src={data.cover} alt={data.title} className="h-[240px] w-full rounded-sm object-cover" />
-      ) : (
-        <div data-testid="cover-placeholder"
-          className="flex h-[240px] w-full items-center justify-center rounded-sm bg-white/10 text-5xl text-white/25">
-          ❖
-        </div>
-      )}
-      <div className="title-bar mt-1 flex items-center justify-between rounded-sm px-3 py-2">
-        <span className="font-semibold">{data.title}</span>
-        {data.duration && <span className="text-xs text-[#8a7a55]">{data.duration}</span>}
+    <div className="glow-hover w-[480px] cursor-pointer">
+      <div className="gi-frame p-1.5">
+        <span className="corner-b" />
+        {data.cover ? (
+          <img src={data.cover} alt={data.title} className="gi-media h-[250px] w-full object-cover" />
+        ) : (
+          <div data-testid="cover-placeholder"
+            className="gi-media gi-placeholder flex h-[250px] w-full items-center justify-center text-6xl">
+            ❖
+          </div>
+        )}
       </div>
-      <p className="mt-1 px-1 text-sm text-white/85">{data.chapter}</p>
+      <div className="title-bar mx-1.5 flex items-center justify-between px-4 py-2.5">
+        <span className="text-[15px] font-semibold tracking-wide">{data.title}</span>
+        {data.duration && <span className="relative z-10 text-xs text-[#9a8a64]">{data.duration}</span>}
+      </div>
+      <p className="gi-subtitle mt-1.5 px-2.5 text-sm">{data.chapter}</p>
     </div>
   );
 }
@@ -25,18 +27,21 @@ export function ArchonQuestNode({ data }: { data: CanvasQuestData }) {
 export function BranchQuestNode({ data }: { data: CanvasQuestData }) {
   return (
     <div className="glow-hover w-[360px] cursor-pointer">
-      <div className={`title-bar flex items-center gap-2 rounded-sm px-3 py-2 ${data.type === 'world' ? 'border-l-[#7aa0d9]' : ''}`}>
-        {data.avatar && <img src={data.avatar} alt="" className="h-8 w-8 rounded-full object-cover" />}
-        <span className="font-semibold">{data.title}</span>
-        {data.duration && <span className="ml-auto text-xs text-[#8a7a55]">{data.duration}</span>}
+      <div className={`title-bar flex items-center gap-2.5 px-3.5 py-2.5 ${data.type === 'world' ? 'border-l-[#7aa0d9]' : ''}`}>
+        {data.avatar && (
+          <img src={data.avatar} alt=""
+            className="h-9 w-9 rounded-full border border-[#d9b96a]/60 object-cover shadow-sm" />
+        )}
+        <span className="font-semibold tracking-wide">{data.title}</span>
+        {data.duration && <span className="relative z-10 ml-auto text-xs text-[#9a8a64]">{data.duration}</span>}
       </div>
-      <p className="mt-1 px-1 text-xs text-white/85">{data.chapter}</p>
-      {data.note && <p className="px-1 text-xs text-gold">{data.note}</p>}
+      <p className="gi-subtitle mt-1 px-1 text-xs">{data.chapter}</p>
+      {data.note && <p className="px-1 pt-0.5 text-xs text-[#ffd98a]">{data.note}</p>}
     </div>
   );
 }
 
-/* React Flow 包装：加连接点（隐形，仅供边定位） */
+/* React Flow 包装：隐形连接点 + 顶部菱形接头（连线交点装饰） */
 const handleStyle = { opacity: 0 } as const;
 
 function ArchonFlowNode({ data }: NodeProps) {
@@ -53,7 +58,9 @@ function BranchFlowNode({ data }: NodeProps) {
   return (
     <>
       <Handle type="target" position={Position.Top} style={handleStyle} />
+      <span className="gi-joint absolute -top-[3px] left-1/2 z-10 -translate-x-1/2" aria-hidden="true" />
       <BranchQuestNode data={data as unknown as CanvasQuestData} />
+      <Handle type="source" position={Position.Bottom} id="down" style={handleStyle} />
     </>
   );
 }

@@ -3,11 +3,13 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-night-1: #2e3a8c;
-  --color-night-2: #4a5fc1;
-  --color-night-3: #7a6fd8;
-  --color-gold: #d9b96a;
+  --color-night-1: #3a3f96;
+  --color-night-2: #4a57b5;
+  --color-night-3: #7d76d6;
+  --color-gold: #e2b563;
+  --color-gold-deep: #d99a3c;
   --color-cream: #f7f3e8;
+  --color-ink: #4b4133;
   --font-sans: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
@@ -20,70 +22,358 @@
 }
 @font-face {
   font-family: "MiSans";
+  src: url("https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Medium.min.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSans";
   src: url("https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Semibold.min.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 
-/* 星空底：渐变 + 两层漂浮光点 */
+/* ============ 背景：夜空星云（对照旅行历程截图） ============ */
 .bg-teyvat {
-  background: linear-gradient(160deg, var(--color-night-1) 0%, var(--color-night-2) 45%, var(--color-night-3) 100%);
-  position: relative;
   min-height: 100vh;
+  position: relative;
+  background-color: #454e9e;
+  background-image:
+    /* 底部中央柔光云团 */
+    radial-gradient(1200px 760px at 62% 92%, rgba(255, 255, 255, 0.18), transparent 62%),
+    /* 中央淡蓝星云 */
+    radial-gradient(1000px 640px at 52% 58%, rgba(158, 190, 255, 0.22), transparent 66%),
+    /* 左上深紫 */
+    radial-gradient(820px 560px at 8% 6%, rgba(58, 46, 140, 0.6), transparent 70%),
+    /* 右上紫罗兰 */
+    radial-gradient(900px 560px at 94% 10%, rgba(96, 74, 190, 0.42), transparent 70%),
+    /* 主渐变 */
+    linear-gradient(168deg, #383d92 0%, #4a57b5 36%, #5b6ac8 66%, #837bd8 100%);
 }
+/* 两层星点 */
 .bg-teyvat::before,
 .bg-teyvat::after {
   content: "";
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.8), transparent),
-    radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,255,255,.6), transparent),
-    radial-gradient(2px 2px at 80% 20%, rgba(255,255,255,.7), transparent),
-    radial-gradient(1px 1px at 40% 85%, rgba(255,255,255,.5), transparent);
-  background-size: 600px 600px;
-  animation: drift 60s linear infinite;
+    radial-gradient(1.6px 1.6px at 21% 28%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 63% 71%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.8px 1.8px at 82% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 42% 86%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.2px 1.2px at 8% 62%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 92% 48%, rgba(255, 255, 255, 0.5), transparent);
+  background-size: 640px 640px;
+  animation: drift 90s linear infinite;
 }
 .bg-teyvat::after {
-  background-size: 900px 900px;
-  animation-duration: 95s;
-  opacity: .5;
+  background-size: 980px 980px;
+  animation-duration: 140s;
+  opacity: 0.55;
 }
 @keyframes drift {
   from { transform: translateY(0); }
-  to { transform: translateY(-600px); }
+  to { transform: translateY(-640px); }
 }
 
-/* 金色四角装饰（旅行历程卡片角标） */
+/* 流星光痕（BaseLayout 中放置 .gi-streaks 容器） */
+.gi-streaks {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gi-streaks span {
+  position: absolute;
+  width: 220px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  border-radius: 2px;
+  transform: rotate(-32deg);
+  opacity: 0;
+  animation: streak 9s ease-in-out infinite;
+}
+.gi-streaks span:nth-child(1) { top: 14%; left: 12%; animation-delay: 1.5s; }
+.gi-streaks span:nth-child(2) { top: 8%; left: 58%; width: 300px; animation-delay: 5s; }
+.gi-streaks span:nth-child(3) { top: 30%; left: 78%; width: 160px; animation-delay: 8s; animation-duration: 12s; }
+@keyframes streak {
+  0%, 78% { opacity: 0; transform: rotate(-32deg) translateX(0); }
+  82% { opacity: 0.85; }
+  92%, 100% { opacity: 0; transform: rotate(-32deg) translateX(-180px); }
+}
+
+/* ============ 卡片框：银白角饰 + 内描边（游戏截图卡） ============ */
+.gi-frame { position: relative; }
+.gi-frame::before, .gi-frame::after,
+.gi-frame > .corner-b::before, .gi-frame > .corner-b::after {
+  content: "✕";
+  position: absolute;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9px;
+  line-height: 1;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+.gi-frame::before { top: 2px; left: 2px; }
+.gi-frame::after { top: 2px; right: 2px; }
+.gi-frame > .corner-b::before { bottom: 2px; left: 2px; }
+.gi-frame > .corner-b::after { bottom: 2px; right: 2px; }
+/* 兼容旧类名 */
 .card-corners { position: relative; }
 .card-corners::before, .card-corners::after,
 .card-corners > .corner-b::before, .card-corners > .corner-b::after {
   content: "✕";
   position: absolute;
-  color: var(--color-gold);
-  font-size: 10px;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9px;
   line-height: 1;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
 }
-.card-corners::before { top: 4px; left: 4px; }
-.card-corners::after { top: 4px; right: 4px; }
-.card-corners > .corner-b::before { bottom: 4px; left: 4px; }
-.card-corners > .corner-b::after { bottom: 4px; right: 4px; }
+.card-corners::before { top: 2px; left: 2px; }
+.card-corners::after { top: 2px; right: 2px; }
+.card-corners > .corner-b::before { bottom: 2px; left: 2px; }
+.card-corners > .corner-b::after { bottom: 2px; right: 2px; }
 
-/* 米白标题条（金色左缘） */
+/* 卡内媒体：细白描边 + 投影 */
+.gi-media {
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 8px 22px rgba(22, 24, 70, 0.45);
+}
+/* 无封面占位：柔光纹章 */
+.gi-placeholder {
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.14), transparent 78%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  color: rgba(255, 255, 255, 0.4);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+}
+
+/* ============ 米白标题条（金色左缘 + 右侧纹章水印） ============ */
 .title-bar {
-  background: var(--color-cream);
-  border-left: 4px solid var(--color-gold);
-  color: #3a3226;
+  position: relative;
+  background: linear-gradient(180deg, #fbf7ec 0%, #f1e9d6 100%);
+  border-left: 4px solid var(--color-gold-deep);
+  border-radius: 3px;
+  color: var(--color-ink);
+  box-shadow: 0 3px 10px rgba(24, 26, 68, 0.35);
+  overflow: hidden;
+}
+.title-bar::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  transform: translateY(-50%) rotate(18deg);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 40%, rgba(203, 158, 76, 0.3) 41%, transparent 46%),
+    radial-gradient(circle at center, transparent 58%, rgba(203, 158, 76, 0.22) 59%, transparent 64%),
+    conic-gradient(from 22deg,
+      rgba(203, 158, 76, 0.18) 0 10deg, transparent 10deg 60deg,
+      rgba(203, 158, 76, 0.18) 60deg 70deg, transparent 70deg 120deg,
+      rgba(203, 158, 76, 0.18) 120deg 130deg, transparent 130deg 180deg,
+      rgba(203, 158, 76, 0.18) 180deg 190deg, transparent 190deg 240deg,
+      rgba(203, 158, 76, 0.18) 240deg 250deg, transparent 250deg 300deg,
+      rgba(203, 158, 76, 0.18) 300deg 310deg, transparent 310deg 360deg);
+  border-radius: 50%;
 }
 
-/* hover 微光浮起 */
-.glow-hover { transition: transform .2s ease, box-shadow .2s ease; }
+/* 章节副标题（卡下白字） */
+.gi-subtitle {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(18, 20, 60, 0.6);
+  letter-spacing: 0.02em;
+}
+
+/* ============ 菱形接头（连接线节点） ============ */
+.gi-joint {
+  display: block;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #eef0ff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+/* ============ hover 微光浮起 ============ */
+.glow-hover { transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease; }
 .glow-hover:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 18px rgba(217, 185, 106, .45);
+  box-shadow: 0 6px 24px rgba(226, 181, 99, 0.4), 0 2px 8px rgba(20, 22, 66, 0.4);
 }
 
-/* 剧透模糊 */
-.spoiler-blur { filter: blur(14px); transition: filter .3s ease; }
+/* ============ 顶部导航 ============ */
+.gi-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(180deg, rgba(30, 33, 78, 0.72), rgba(30, 33, 78, 0.5));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 181, 99, 0.22);
+}
+.nav-link {
+  position: relative;
+  padding: 4px 2px;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s ease;
+  letter-spacing: 0.04em;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform: translateX(-50%);
+  transition: width 0.22s ease;
+}
+.nav-link:hover { color: var(--color-gold); }
+.nav-link:hover::after { width: 100%; }
+
+/* ============ 版本页签（游戏顶部地区页签） ============ */
+.gi-tab {
+  position: relative;
+  background: linear-gradient(180deg, rgba(251, 247, 236, 0.97), rgba(240, 232, 213, 0.97));
+  color: var(--color-ink);
+  border-radius: 4px;
+  padding: 8px 34px 10px;
+  box-shadow: 0 4px 14px rgba(20, 22, 66, 0.45);
+  text-align: center;
+}
+.gi-tab::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-deep) 30%, var(--color-gold-deep) 70%, transparent);
+}
+.gi-tab::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #fbf7ec;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+.gi-chevron {
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.2s ease;
+}
+.gi-chevron:hover {
+  color: var(--color-gold);
+  text-shadow: 0 0 12px rgba(226, 181, 99, 0.8);
+  transform: scale(1.15);
+}
+
+/* ============ 编年时间轴 ============ */
+.gi-axis {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.45) 6%, rgba(255, 255, 255, 0.45) 94%, transparent);
+}
+.gi-axis-node {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  background: #ffd98a;
+  box-shadow:
+    0 0 0 4px rgba(255, 217, 138, 0.16),
+    0 0 12px rgba(255, 217, 138, 0.75);
+}
+.gi-axis-stub {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.12));
+}
+
+/* ============ 徽章 / 标签 ============ */
+.gi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #e6b964, #cf933a);
+  box-shadow: 0 1px 4px rgba(160, 110, 30, 0.45);
+  white-space: nowrap;
+}
+.gi-badge::before { content: "◆"; font-size: 7px; opacity: 0.9; }
+.gi-badge-blue { background: linear-gradient(135deg, #7fa4e8, #5a7fd0); box-shadow: 0 1px 4px rgba(50, 80, 160, 0.45); }
+
+/* 关联网络图例 */
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+.legend-pill i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* ============ 侧滑详情面板 ============ */
+.gi-panel {
+  background: linear-gradient(200deg, rgba(36, 41, 96, 0.88), rgba(24, 27, 66, 0.92));
+  backdrop-filter: blur(18px);
+  border-left: 1px solid rgba(226, 181, 99, 0.35);
+  box-shadow: -12px 0 40px rgba(10, 12, 40, 0.6);
+  animation: panel-in 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+@keyframes panel-in {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.gi-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+}
+.gi-section-title::before {
+  content: "◆";
+  color: var(--color-gold);
+  font-size: 9px;
+}
+
+/* ============ 剧透模糊 ============ */
+.spoiler-blur { filter: blur(14px); transition: filter 0.3s ease; }
 html[data-show-spoilers="1"] .spoiler-blur { filter: none; }
+
+/* ============ React Flow 画布覆写 ============ */
+.react-flow__attribution { opacity: 0.35; }
+.react-flow__edge-path { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.25)); }

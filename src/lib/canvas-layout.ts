@@ -1,9 +1,11 @@
 import type { CanvasQuestData } from './canvas-types';
 
 const ARCHON_DX = 560;
-const BRANCH_X_OFFSET = 40;
-const BRANCH_Y0 = 340;
-const BRANCH_DY = 150;
+// 主线卡宽 480(中心240)、分支条宽 360(中心180)：偏移 60 使两者中心对齐，
+// 连接线得以走垂直干线（对照游戏「旅行历程」的下挂视觉）。
+const BRANCH_X_OFFSET = 60;
+const BRANCH_Y0 = 360;
+const BRANCH_DY = 170;
 
 export interface CanvasNode {
   id: string; type: 'archon' | 'branch';
@@ -26,7 +28,9 @@ export function layoutVersionCanvas(quests: CanvasQuestData[]): { nodes: CanvasN
     if (i > 0) edges.push({ id: `e-${archons[i - 1].id}-${a.id}`, source: archons[i - 1].id, target: a.id });
   });
 
-  const stackCount = new Map<string, number>(); // 每个锚点已悬挂数量；key '' = 无锚点
+  // 每个锚点下的分支纵向串链（锚点→分支1→分支2…），连接线成一条垂直干线
+  const stackCount = new Map<string, number>(); // key '' = 无锚点
+  const lastInStack = new Map<string, string>();
   for (const b of branches) {
     let anchorId = b.anchor;
     if (!anchorId || !archonX.has(anchorId)) {
@@ -41,7 +45,9 @@ export function layoutVersionCanvas(quests: CanvasQuestData[]): { nodes: CanvasN
       id: b.id, type: 'branch',
       position: { x: baseX + BRANCH_X_OFFSET, y: BRANCH_Y0 + idx * BRANCH_DY }, data: b,
     });
-    if (anchorId) edges.push({ id: `e-${anchorId}-${b.id}`, source: anchorId, target: b.id });
+    const prev = lastInStack.get(key) ?? anchorId;
+    if (prev) edges.push({ id: `e-${prev}-${b.id}`, source: prev, target: b.id });
+    lastInStack.set(key, b.id);
   }
   return { nodes, edges };
 }
