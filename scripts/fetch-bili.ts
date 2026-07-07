@@ -18,6 +18,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.yaml'))) {
   try {
     const meta = await fetchVideoMeta(data.bv, { fetchImpl: fetch, sleep });
     const img = await fetch(meta.pic, { headers: { Referer: 'https://www.bilibili.com/' } });
+    if (!img.ok) throw new Error(`封面下载失败 HTTP ${img.status} bv=${data.bv}`);
     writeFileSync(coverPath, Buffer.from(await img.arrayBuffer()));
     data.title = meta.title;
     data.cover = `/covers/videos/${id}.jpg`;
