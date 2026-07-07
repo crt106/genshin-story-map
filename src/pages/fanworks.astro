@@ -12,7 +12,7 @@ const fanworks = (await getCollection('videos')).filter((v) => v.data.type === '
     <div class="mt-8 space-y-6">
       {fanworks.map((v) => (
         <div class="flex flex-wrap items-start gap-4">
-          <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover} label="二创" />
+          <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover} label="二创" spoiler={v.data.spoiler} />
           {v.data.note && <p class="max-w-md text-sm text-white/80">{v.data.note}</p>}
         </div>
       ))}

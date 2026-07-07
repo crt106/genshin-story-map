@@ -25,4 +25,15 @@ describe('buildGraphElements', () => {
     const els = buildGraphElements({ ...input, quests: [] });
     expect(els.filter((e) => 'source' in e.data)).toHaveLength(1);
   });
+  it('同一伏笔在同一任务埋设并回收时只生成一条边（去重）', () => {
+    const dup = {
+      ...input,
+      foreshadows: [{ id: 'f1', title: '灾变真相', questIds: ['aq-5-0-1', 'aq-5-0-1'], characterIds: ['mavuika'] }],
+    };
+    const els = buildGraphElements(dup);
+    const questEdges = els.filter((e) => e.data.id === 'e-f1-q-aq-5-0-1');
+    expect(questEdges).toHaveLength(1);
+    const edgeIds = els.filter((e) => 'source' in e.data).map((e) => e.data.id);
+    expect(new Set(edgeIds).size).toBe(edgeIds.length);
+  });
 });

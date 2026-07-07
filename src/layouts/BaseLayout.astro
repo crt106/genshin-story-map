@@ -12,6 +12,7 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · 提瓦特旅行历程</title>
+    <script is:inline>document.documentElement.dataset.showSpoilers = localStorage.getItem('showSpoilers') === '1' ? '1' : '0';</script>
   </head>
   <body class="bg-teyvat text-white font-sans">
     <header class="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4 backdrop-blur-sm bg-white/5">
@@ -19,7 +20,26 @@ const nav = [
       <nav class="flex flex-wrap gap-4 text-sm text-white/80">
         {nav.map(([href, label]) => <a href={href} class="hover:text-gold">{label}</a>)}
       </nav>
+      <button id="spoiler-toggle" role="switch" class="title-bar glow-hover ml-auto rounded px-3 py-1.5 text-sm font-semibold"></button>
     </header>
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('spoiler-toggle');
+        if (!btn) return;
+        function sync() {
+          var on = document.documentElement.dataset.showSpoilers === '1';
+          btn.textContent = on ? '☾ 隐藏剧透内容' : '☀ 显示剧透内容';
+          btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var on = document.documentElement.dataset.showSpoilers !== '1';
+          document.documentElement.dataset.showSpoilers = on ? '1' : '0';
+          localStorage.setItem('showSpoilers', on ? '1' : '0');
+          sync();
+        });
+      })();
+    </script>
     <main class="relative z-10" data-pagefind-body>
       <slot />
     </main>

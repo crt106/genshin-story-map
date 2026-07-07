@@ -9,7 +9,7 @@ const elements = buildGraphElements({
   quests: (await getCollection('quests')).map((q) => ({ id: q.id, title: q.data.title, version: q.data.version.id })),
   foreshadows: (await getCollection('foreshadows')).map((f) => ({
     id: f.id, title: f.data.title,
-    questIds: [...f.data.plantedAt, ...f.data.revealedAt].map((p) => p.quest.id),
+    questIds: [...new Set([...f.data.plantedAt, ...f.data.revealedAt].map((p) => p.quest.id))],
     characterIds: f.data.characters.map((c) => c.id),
   })),
 });

@@ -17,7 +17,7 @@ const videos = await getCollection('videos');
         <section class="mt-8">
           <h2 class="mb-3 text-lg text-white/70">{label}</h2>
           <div class="flex flex-wrap gap-3">
-            {list.map((v) => <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover} label={label} />)}
+            {list.map((v) => <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover} label={label} spoiler={v.data.spoiler} />)}
           </div>
         </section>
       );

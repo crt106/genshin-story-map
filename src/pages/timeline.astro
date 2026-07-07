@@ -25,8 +25,8 @@ const withVideos = await Promise.all(versions.map(async (v) => ({
           </a>
           {(pv.length > 0 || demos.length > 0) && (
             <div class="mt-3 flex gap-3 overflow-x-auto pb-2">
-              {pv.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="版本PV" />)}
-              {demos.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="角色演示" />)}
+              {pv.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="版本PV" spoiler={video.data.spoiler} />)}
+              {demos.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="角色演示" spoiler={video.data.spoiler} />)}
             </div>
           )}
         </section>

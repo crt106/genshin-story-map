@@ -24,6 +24,7 @@ describe('剧透开关', () => {
     fireEvent.click(screen.getByRole('switch'));
     expect(screen.getByText('剧透内容').parentElement).not.toHaveClass('spoiler-blur');
     expect(localStorage.getItem('showSpoilers')).toBe('1');
+    expect(document.documentElement.dataset.showSpoilers).toBe('1');
   });
 
   it('localStorage 为 1 时初始即显示', () => {

@@ -86,3 +86,4 @@
 
 /* 剧透模糊 */
 .spoiler-blur { filter: blur(14px); transition: filter .3s ease; }
+html[data-show-spoilers="1"] .spoiler-blur { filter: none; }

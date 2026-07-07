@@ -6,7 +6,10 @@ const Ctx = createContext<{ show: boolean; toggle: () => void }>({ show: false, 
 export function SpoilerProvider({ children }: { children: ReactNode }) {
   const [show, setShow] = useState(() =>
     typeof localStorage !== 'undefined' && localStorage.getItem(KEY) === '1');
-  useEffect(() => localStorage.setItem(KEY, show ? '1' : '0'), [show]);
+  useEffect(() => {
+    localStorage.setItem(KEY, show ? '1' : '0');
+    document.documentElement.dataset.showSpoilers = show ? '1' : '0';
+  }, [show]);
   return <Ctx.Provider value={{ show, toggle: () => setShow((s) => !s) }}>{children}</Ctx.Provider>;
 }
 

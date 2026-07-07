@@ -26,5 +26,11 @@ const prev = allVersions[idx - 1]; const next = allVersions[idx + 1];
       {next && <a class="pointer-events-auto text-2xl text-white/60 hover:text-gold" href={`/versions/${next.id}`}>❯</a>}
     </div>
     <VersionCanvas client:only="react" quests={quests} />
+    <div class="sr-only">
+      <h2>{version.id} 版本任务</h2>
+      {quests.map((q) => (
+        <p>{q.title} {q.chapter} {q.foreshadows.map((f) => f.foreshadowTitle).join(' ')}</p>
+      ))}
+    </div>
   </div>
 </BaseLayout>

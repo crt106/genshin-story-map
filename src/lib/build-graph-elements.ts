@@ -10,6 +10,7 @@ export function buildGraphElements(input: GraphInput): ElementDefinition[] {
   const els: ElementDefinition[] = [];
   const questSet = new Set(input.quests.map((q) => q.id));
   const charSet = new Set(input.characters.map((c) => c.id));
+  const edgeIds = new Set<string>();
 
   for (const c of input.characters)
     els.push({ data: { id: `c-${c.id}`, label: c.name, kind: 'character', href: `/characters/${c.id}` } });
@@ -17,10 +18,18 @@ export function buildGraphElements(input: GraphInput): ElementDefinition[] {
     els.push({ data: { id: `q-${q.id}`, label: q.title, kind: 'quest', href: `/versions/${q.version}#${q.id}` } });
   for (const f of input.foreshadows) {
     els.push({ data: { id: `f-${f.id}`, label: f.title, kind: 'foreshadow', href: '/connections' } });
-    for (const qid of f.questIds) if (questSet.has(qid))
-      els.push({ data: { id: `e-${f.id}-${qid}`, source: `f-${f.id}`, target: `q-${qid}` } });
-    for (const cid of f.characterIds) if (charSet.has(cid))
-      els.push({ data: { id: `e-${f.id}-${cid}`, source: `f-${f.id}`, target: `c-${cid}` } });
+    for (const qid of f.questIds) if (questSet.has(qid)) {
+      const id = `e-${f.id}-q-${qid}`;
+      if (edgeIds.has(id)) continue;
+      edgeIds.add(id);
+      els.push({ data: { id, source: `f-${f.id}`, target: `q-${qid}` } });
+    }
+    for (const cid of f.characterIds) if (charSet.has(cid)) {
+      const id = `e-${f.id}-c-${cid}`;
+      if (edgeIds.has(id)) continue;
+      edgeIds.add(id);
+      els.push({ data: { id, source: `f-${f.id}`, target: `c-${cid}` } });
+    }
   }
   return els;
 }
