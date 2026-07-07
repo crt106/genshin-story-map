@@ -1,0 +1,14 @@
+type: story
+title: 乌合的虚像
+chapter: 天隼之章 第一幕
+version: "4.0"
+region: fontaine
+order: 210
+anchor: aq-4-0-2
+duration: 约2小时
+note: 建议完成第四章第一幕后游玩
+characters: [lyney, lynette, freminet]
+steps:
+  - { when: before, label: 角色演示, video: v-lyney-demo }
+  - { when: play, label: 做任务 }
+  - { when: after, label: EP, video: v-lyney-ep, spoiler: true }

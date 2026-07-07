@@ -1,0 +1,12 @@
+type: archon
+title: 白露与黑潮的序诗
+chapter: 第四章 第一幕
+version: "4.0"
+region: fontaine
+order: 100
+cover: /covers/quests/aq-4-0-1.jpg
+duration: 约4小时
+characters: [lyney, lynette, freminet, furina, neuvillette, navia]
+steps:
+  - { when: before, label: 版本PV, video: v-4-0-pv }
+  - { when: play, label: 做任务 }

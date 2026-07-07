@@ -1,0 +1,6 @@
+title: 魔术师与「壁炉之家」
+plantedAt:
+  - { quest: aq-4-0-1, desc: 魔术三人组的来历与立场成谜，庭审中身份线索若隐若现 }
+revealedAt:
+  - { quest: lq-lyney-1, desc: 三兄妹与「壁炉之家」及愚人众第四席「仆人」的羁绊全貌, spoiler: true }
+characters: [lyney, lynette, freminet]

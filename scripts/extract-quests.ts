@@ -18,10 +18,15 @@ if (!AGD || !existsSync(AGD)) {
 }
 
 const read = (p: string) => JSON.parse(readFileSync(join(AGD, p), 'utf8'));
+// 6.x 起 TextMap 拆分为主文件 + Medium 文件（章节名等哈希在 Medium 里），存在则合并
+const textMap = read('TextMap/TextMapCHS.json');
+if (existsSync(join(AGD, 'TextMap/TextMap_MediumCHS.json'))) {
+  Object.assign(textMap, read('TextMap/TextMap_MediumCHS.json'));
+}
 const { drafts, warnings } = extractQuestDrafts({
   chapters: read('ExcelBinOutput/ChapterExcelConfigData.json'),
   mainQuests: read('ExcelBinOutput/MainQuestExcelConfigData.json'),
-  textMap: read('TextMap/TextMapCHS.json'),
+  textMap,
 });
 
 const OUT = 'content/quests/_drafts';
