@@ -1,0 +1,6 @@
+[
+  { "id": 50001, "chapterId": 1001, "titleTextMapHash": 113, "XKCDRANDOM": 7 },
+  { "id": 60001, "chapterId": 2001, "titleTextMapHash": 213 },
+  { "id": 60002, "chapterId": 2001 },
+  { "id": 70001, "chapterId": 3001, "titleTextMapHash": 313 }
+]

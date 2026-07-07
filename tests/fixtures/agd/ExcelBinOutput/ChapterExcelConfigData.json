@@ -1,0 +1,6 @@
+[
+  { "id": 1001, "chapterNumTextMapHash": 111, "chapterTitleTextMapHash": 112, "questType": "AQ", "beginQuestId": 50001 },
+  { "id": 2001, "chapterNumTextMapHash": 211, "chapterTitleTextMapHash": 212, "questType": "LQ", "beginQuestId": 60001 },
+  { "id": 3001, "chapterNumTextMapHash": 311, "chapterTitleTextMapHash": 312, "questType": "EQ", "beginQuestId": 70001 },
+  { "id": 4001, "questType": "AQ" }
+]
