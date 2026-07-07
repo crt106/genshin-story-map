@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VersionCanvas from '@/components/VersionCanvas';
+import { buildCanvasData } from '@/lib/build-canvas-data';
+
+export async function getStaticPaths() {
+  const versions = await getCollection('versions');
+  return versions.map((v) => ({ params: { ver: v.id }, props: { version: v } }));
+}
+const { version } = Astro.props;
+const quests = await buildCanvasData(version.id);
+const allVersions = (await getCollection('versions'))
+  .sort((a, b) => a.data.releaseDate.valueOf() - b.data.releaseDate.valueOf());
+const idx = allVersions.findIndex((v) => v.id === version.id);
+const prev = allVersions[idx - 1]; const next = allVersions[idx + 1];
+---
+<BaseLayout title={`${version.id} ${version.data.name}`}>
+  <div class="relative">
+    <div class="pointer-events-none absolute inset-x-0 top-2 z-20 flex items-center justify-center gap-6">
+      {prev && <a class="pointer-events-auto text-2xl text-white/60 hover:text-gold" href={`/versions/${prev.id}`}>❮</a>}
+      <div class="title-bar pointer-events-auto rounded px-6 py-2 text-center">
+        <span class="font-semibold">{version.id} {version.data.name}</span>
+        <span class="ml-2 text-xs text-[#8a7a55]">{version.data.chapter}</span>
+      </div>
+      {next && <a class="pointer-events-auto text-2xl text-white/60 hover:text-gold" href={`/versions/${next.id}`}>❯</a>}
+    </div>
+    <VersionCanvas client:only="react" quests={quests} />
+  </div>
+</BaseLayout>

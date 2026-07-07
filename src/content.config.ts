@@ -1,6 +1,11 @@
 import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// 保持运行时 id 与文件名一致（仅去扩展名），避免 glob 默认 slug 化把
+// "5.0.yaml" 变成 "50"，从而与 quest 的 version 引用 "5.0" 及 check:refs
+// 使用的 basename 约定不一致。
+const idFromFilename = ({ entry }: { entry: string }) => entry.replace(/\.[^.]+$/, '');
+
 const step = z.object({
   when: z.enum(['before', 'play', 'after']),
   label: z.string(),
@@ -10,7 +15,7 @@ const step = z.object({
 });
 
 const versions = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './content/versions' }),
+  loader: glob({ pattern: '*.yaml', base: './content/versions', generateId: idFromFilename }),
   schema: z.object({
     name: z.string(),
     chapter: z.string(),
@@ -22,7 +27,7 @@ const versions = defineCollection({
 });
 
 const quests = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './content/quests' }),
+  loader: glob({ pattern: '*.yaml', base: './content/quests', generateId: idFromFilename }),
   schema: z.object({
     type: z.enum(['archon', 'story', 'world', 'event']),
     title: z.string(),
@@ -42,7 +47,7 @@ const quests = defineCollection({
 });
 
 const characters = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './content/characters' }),
+  loader: glob({ pattern: '*.yaml', base: './content/characters', generateId: idFromFilename }),
   schema: z.object({
     name: z.string(),
     region: z.string(),
@@ -52,7 +57,7 @@ const characters = defineCollection({
 });
 
 const foreshadows = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './content/foreshadows' }),
+  loader: glob({ pattern: '*.yaml', base: './content/foreshadows', generateId: idFromFilename }),
   schema: z.object({
     title: z.string(),
     plantedAt: z.array(z.object({
@@ -66,7 +71,7 @@ const foreshadows = defineCollection({
 });
 
 const videos = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './content/videos' }),
+  loader: glob({ pattern: '*.yaml', base: './content/videos', generateId: idFromFilename }),
   schema: z.object({
     bv: z.string().regex(/^BV[0-9A-Za-z]+$/),
     type: z.enum(['versionPV', 'charDemo', 'storyPV', 'ep', 'short', 'fanwork']),
