@@ -15,11 +15,11 @@ export function ArchonQuestNode({ data }: { data: CanvasQuestData }) {
           </div>
         )}
       </div>
-      <div className="title-bar mx-1.5 flex items-center justify-between px-4 py-2.5">
+      <div className="title-bar mx-1.5 flex items-center justify-between px-4 py-2">
         <span className="text-[15px] font-semibold tracking-wide">{data.title}</span>
         {data.duration && <span className="relative z-10 text-xs text-[#9a8a64]">{data.duration}</span>}
       </div>
-      <p className="gi-subtitle mt-1.5 px-2.5 text-sm">{data.chapter}</p>
+      <p className="gi-subtitle mt-1 px-2.5 text-sm">{data.chapter}</p>
     </div>
   );
 }
