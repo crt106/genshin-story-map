@@ -7,3 +7,4 @@ AnimeGameData/
 animegamedata*/
 # 任务草稿不入库
 content/quests/_drafts/
+*.stackdump
