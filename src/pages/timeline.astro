@@ -1,0 +1,36 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VideoCard from '@/components/VideoCard.astro';
+
+const versions = (await getCollection('versions'))
+  .sort((a, b) => a.data.releaseDate.valueOf() - b.data.releaseDate.valueOf());
+
+const withVideos = await Promise.all(versions.map(async (v) => ({
+  v,
+  pv: await Promise.all(v.data.pv.map(async (r) => (await getEntry(r))!)),
+  demos: await Promise.all(v.data.characterDemos.map(async (r) => (await getEntry(r))!)),
+})));
+---
+<BaseLayout title="剧情总览">
+  <div class="mx-auto max-w-5xl px-6 py-10">
+    <h1 class="text-3xl font-semibold text-gold">剧情总览</h1>
+    <div class="mt-8 border-l border-white/25 pl-8">
+      {withVideos.map(({ v, pv, demos }) => (
+        <section class="relative mb-12">
+          <span class="absolute -left-[41px] top-2 h-2.5 w-2.5 rotate-45 bg-gold"></span>
+          <a href={`/versions/${v.id}`} class="title-bar glow-hover inline-block rounded px-4 py-2">
+            <span class="text-lg font-semibold">{v.id} {v.data.name}</span>
+            <span class="ml-2 text-xs text-[#8a7a55]">{v.data.chapter} · {v.data.releaseDate.toISOString().slice(0, 10)}</span>
+          </a>
+          {(pv.length > 0 || demos.length > 0) && (
+            <div class="mt-3 flex gap-3 overflow-x-auto pb-2">
+              {pv.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="版本PV" />)}
+              {demos.map((video) => <VideoCard bv={video.data.bv} title={video.data.title} cover={video.data.cover} label="角色演示" />)}
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

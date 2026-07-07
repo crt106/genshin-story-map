@@ -1,0 +1,15 @@
+---
+interface Props { bv: string; title?: string; cover?: string; label: string }
+const { bv, title, cover, label } = Astro.props;
+---
+<a href={`https://www.bilibili.com/video/${bv}`} target="_blank" rel="noreferrer"
+   class="card-corners glow-hover block w-56 shrink-0 p-1.5">
+  <span class="corner-b"></span>
+  {cover
+    ? <img src={cover} alt={title ?? label} class="h-32 w-full rounded-sm object-cover" loading="lazy" />
+    : <div class="flex h-32 w-full items-center justify-center rounded-sm bg-white/10 text-3xl text-white/25">▶</div>}
+  <div class="title-bar mt-1 rounded-sm px-2 py-1.5 text-xs">
+    <span class="rounded bg-gold px-1 py-0.5 text-[10px] text-white">{label}</span>
+    <span class="ml-1 font-semibold">{title ?? bv}</span>
+  </div>
+</a>
