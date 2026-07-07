@@ -25,8 +25,8 @@ describe('layoutVersionCanvas', () => {
     ]);
     const s1 = nodes.find((n) => n.id === 's1')!;
     const w1 = nodes.find((n) => n.id === 'w1')!;
-    expect(s1.position).toEqual({ x: 60, y: 352 });
-    expect(w1.position).toEqual({ x: 60, y: 492 });
+    expect(s1.position).toEqual({ x: 60, y: 384 });
+    expect(w1.position).toEqual({ x: 60, y: 534 });
     expect(s1.type).toBe('branch');
   });
 
@@ -48,7 +48,7 @@ describe('layoutVersionCanvas', () => {
 
   it('完全没有 archon 时分支从 x=60 开始纵向排布且串链', () => {
     const { nodes, edges } = layoutVersionCanvas([q('w1', 'world', 100), q('w2', 'world', 110)]);
-    expect(nodes.find((n) => n.id === 'w1')!.position).toEqual({ x: 60, y: 352 });
+    expect(nodes.find((n) => n.id === 'w1')!.position).toEqual({ x: 60, y: 384 });
     expect(edges).toContainEqual({ id: 'e-w1-w2', source: 'w1', target: 'w2' });
   });
 });

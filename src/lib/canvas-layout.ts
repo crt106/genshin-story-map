@@ -4,8 +4,8 @@ const ARCHON_DX = 560;
 // 主线卡宽 480(中心240)、分支条宽 360(中心180)：偏移 60 使两者中心对齐，
 // 连接线得以走垂直干线（对照游戏「旅行历程」的下挂视觉）。
 const BRANCH_X_OFFSET = 60;
-const BRANCH_Y0 = 352;
-const BRANCH_DY = 140;
+const BRANCH_Y0 = 384;
+const BRANCH_DY = 150;
 
 export interface CanvasNode {
   id: string; type: 'archon' | 'branch';

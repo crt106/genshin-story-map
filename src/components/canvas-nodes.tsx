@@ -15,18 +15,18 @@ export function ArchonQuestNode({ data }: { data: CanvasQuestData }) {
           </div>
         )}
       </div>
-      <div className="title-bar mx-1.5 flex items-center justify-between px-4 py-2">
+      <div className="title-bar mx-1.5 mt-2.5 flex items-center justify-between px-4 py-2.5">
         <span className="text-[15px] font-semibold tracking-wide">{data.title}</span>
         {data.duration && <span className="relative z-10 text-xs text-[#9a8a64]">{data.duration}</span>}
       </div>
-      <p className="gi-subtitle mt-1 px-2.5 text-sm">{data.chapter}</p>
+      <p className="gi-subtitle mt-2 px-2.5 pb-3 text-sm">{data.chapter}</p>
     </div>
   );
 }
 
 export function BranchQuestNode({ data }: { data: CanvasQuestData }) {
   return (
-    <div className="glow-hover w-[360px] cursor-pointer">
+    <div className="glow-hover w-[360px] cursor-pointer pb-2">
       <div className={`title-bar flex items-center gap-2.5 px-3.5 py-2.5 ${data.type === 'world' ? 'border-l-[#7aa0d9]' : ''}`}>
         {data.avatar && (
           <img src={data.avatar} alt=""
@@ -35,8 +35,8 @@ export function BranchQuestNode({ data }: { data: CanvasQuestData }) {
         <span className="font-semibold tracking-wide">{data.title}</span>
         {data.duration && <span className="relative z-10 ml-auto text-xs text-[#9a8a64]">{data.duration}</span>}
       </div>
-      <p className="gi-subtitle mt-1 px-1 text-xs">{data.chapter}</p>
-      {data.note && <p className="px-1 pt-0.5 text-xs text-[#ffd98a]">{data.note}</p>}
+      <p className="gi-subtitle mt-1.5 px-1 text-xs">{data.chapter}</p>
+      {data.note && <p className="px-1 pt-1 text-xs text-[#ffd98a]">{data.note}</p>}
     </div>
   );
 }
