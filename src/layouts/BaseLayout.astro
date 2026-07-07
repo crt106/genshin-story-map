@@ -1,0 +1,30 @@
+---
+import '@/styles/global.css';
+interface Props { title: string }
+const { title } = Astro.props;
+const nav = [
+  ['/', '首页'], ['/timeline', '剧情总览'], ['/connections', '关联网络'],
+  ['/videos', 'PV库'], ['/fanworks', '二创精选'], ['/guide', '萌新指南'], ['/search', '搜索'],
+];
+---
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · 提瓦特旅行历程</title>
+  </head>
+  <body class="bg-teyvat text-white font-sans">
+    <header class="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4 backdrop-blur-sm bg-white/5">
+      <a href="/" class="text-lg font-semibold text-[--color-gold]">提瓦特旅行历程</a>
+      <nav class="flex flex-wrap gap-4 text-sm text-white/80">
+        {nav.map(([href, label]) => <a href={href} class="hover:text-[--color-gold]">{label}</a>)}
+      </nav>
+    </header>
+    <main class="relative z-10" data-pagefind-body>
+      <slot />
+    </main>
+    <footer class="relative z-10 px-6 py-8 text-center text-xs text-white/50">
+      本站为非营利性同人导航站 · 游戏素材与视频版权归米哈游所有 · 视频均跳转 B 站原页面观看
+    </footer>
+  </body>
+</html>

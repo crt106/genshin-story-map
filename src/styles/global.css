@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night-1: #2e3a8c;
+  --color-night-2: #4a5fc1;
+  --color-night-3: #7a6fd8;
+  --color-gold: #d9b96a;
+  --color-cream: #f7f3e8;
+  --font-sans: "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* MiSans via jsdelivr（misans npm 包），加载失败自动回落系统字体 */
+@font-face {
+  font-family: "MiSans";
+  src: url("https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Regular.min.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSans";
+  src: url("https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Semibold.min.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* 星空底：渐变 + 两层漂浮光点 */
+.bg-teyvat {
+  background: linear-gradient(160deg, var(--color-night-1) 0%, var(--color-night-2) 45%, var(--color-night-3) 100%);
+  position: relative;
+  min-height: 100vh;
+}
+.bg-teyvat::before,
+.bg-teyvat::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,255,255,.6), transparent),
+    radial-gradient(2px 2px at 80% 20%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 40% 85%, rgba(255,255,255,.5), transparent);
+  background-size: 600px 600px;
+  animation: drift 60s linear infinite;
+}
+.bg-teyvat::after {
+  background-size: 900px 900px;
+  animation-duration: 95s;
+  opacity: .5;
+}
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-600px); }
+}
+
+/* 金色四角装饰（旅行历程卡片角标） */
+.card-corners { position: relative; }
+.card-corners::before, .card-corners::after,
+.card-corners > .corner-b::before, .card-corners > .corner-b::after {
+  content: "✕";
+  position: absolute;
+  color: var(--color-gold);
+  font-size: 10px;
+  line-height: 1;
+}
+.card-corners::before { top: 4px; left: 4px; }
+.card-corners::after { top: 4px; right: 4px; }
+.card-corners > .corner-b::before { bottom: 4px; left: 4px; }
+.card-corners > .corner-b::after { bottom: 4px; right: 4px; }
+
+/* 米白标题条（金色左缘） */
+.title-bar {
+  background: var(--color-cream);
+  border-left: 4px solid var(--color-gold);
+  color: #3a3226;
+}
+
+/* hover 微光浮起 */
+.glow-hover { transition: transform .2s ease, box-shadow .2s ease; }
+.glow-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(217, 185, 106, .45);
+}
+
+/* 剧透模糊 */
+.spoiler-blur { filter: blur(14px); transition: filter .3s ease; }
