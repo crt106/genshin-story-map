@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VideoCard from '@/components/VideoCard.astro';
+
+const groups: Array<[string, string]> = [
+  ['versionPV', '版本PV'], ['charDemo', '角色演示'], ['storyPV', '剧情PV'], ['ep', 'EP'], ['short', '短片'],
+];
+const videos = await getCollection('videos');
+---
+<BaseLayout title="PV库">
+  <div class="mx-auto max-w-5xl px-6 py-10">
+    <h1 class="text-3xl font-semibold text-gold">PV 库</h1>
+    {groups.map(([type, label]) => {
+      const list = videos.filter((v) => v.data.type === type);
+      return list.length > 0 && (
+        <section class="mt-8">
+          <h2 class="mb-3 text-lg text-white/70">{label}</h2>
+          <div class="flex flex-wrap gap-3">
+            {list.map((v) => <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover} label={label} />)}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

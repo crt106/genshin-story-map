@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../";
+@plugin "@tailwindcss/typography";
 
 @theme {
   --color-night-1: #2e3a8c;
