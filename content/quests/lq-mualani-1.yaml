@@ -1,0 +1,12 @@
+type: story
+title: 玛拉之水
+chapter: 沉玉之章 第一幕
+version: "5.0"
+region: natlan
+order: 110
+anchor: aq-5-0-1
+duration: 约1.5小时
+characters: [mualani]
+steps:
+  - { when: before, label: 角色演示, video: v-mualani-demo }
+  - { when: play, label: 做任务 }
