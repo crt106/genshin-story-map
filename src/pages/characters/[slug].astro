@@ -1,0 +1,64 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VideoCard from '@/components/VideoCard.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('characters')).map((c) => ({ params: { slug: c.id }, props: { character: c } }));
+}
+const { character } = Astro.props;
+
+const versions = await getCollection('versions');
+const verDate = (id: string) => versions.find((v) => v.id === id)!.data.releaseDate.valueOf();
+
+const quests = (await getCollection('quests'))
+  .filter((q) => q.data.characters.some((r) => r.id === character.id))
+  .sort((a, b) => verDate(a.data.version.id) - verDate(b.data.version.id) || a.data.order - b.data.order);
+
+const foreshadows = (await getCollection('foreshadows'))
+  .filter((f) => f.data.characters.some((r) => r.id === character.id));
+
+const videoRefs = quests.flatMap((q) => [
+  ...q.data.steps.map((s) => s.video).filter((r): r is NonNullable<typeof r> => !!r),
+  ...q.data.fanworks,
+]);
+const videos = await Promise.all(videoRefs.map(async (r) => (await getEntry(r))!));
+---
+<BaseLayout title={character.data.name}>
+  <div class="mx-auto max-w-4xl px-6 py-10">
+    <div class="flex items-center gap-4">
+      {character.data.avatar && <img src={character.data.avatar} alt={character.data.name} class="h-16 w-16 rounded-full" />}
+      <div>
+        <h1 class="text-3xl font-semibold text-gold">{character.data.name}</h1>
+        {character.data.bio && <p class="mt-1 text-white/80">{character.data.bio}</p>}
+      </div>
+    </div>
+
+    <h2 class="mt-10 mb-3 text-lg text-white/70">出场任务（按剧情时间序）</h2>
+    <div class="space-y-2">
+      {quests.map((q) => (
+        <a href={`/versions/${q.data.version.id}#${q.id}`} class="title-bar glow-hover block rounded px-4 py-2">
+          <span class="font-semibold">{q.data.title}</span>
+          <span class="ml-2 text-xs text-[#8a7a55]">{q.data.chapter} · {q.data.version.id}</span>
+        </a>
+      ))}
+    </div>
+
+    {foreshadows.length > 0 && <>
+      <h2 class="mt-10 mb-3 text-lg text-white/70">相关伏笔</h2>
+      <div class="space-y-2">
+        {foreshadows.map((f) => (
+          <a href="/connections" class="title-bar glow-hover block rounded px-4 py-2 font-semibold">{f.data.title}</a>
+        ))}
+      </div>
+    </>}
+
+    {videos.length > 0 && <>
+      <h2 class="mt-10 mb-3 text-lg text-white/70">相关视频</h2>
+      <div class="flex flex-wrap gap-3">
+        {videos.map((v) => <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover}
+          label={{ versionPV: '版本PV', charDemo: '角色演示', storyPV: '剧情PV', ep: 'EP', short: '短片', fanwork: '二创' }[v.data.type]} />)}
+      </div>
+    </>}
+  </div>
+</BaseLayout>
