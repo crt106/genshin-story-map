@@ -63,25 +63,39 @@ describe('series 幽灵节点', () => {
     seriesPrev: { questId: 'wp', title: '藻海的寻踪', version: '4.0' },
   };
 
-  it('seriesNext 生成右下幽灵节点与 node→ghost 虚线边', () => {
+  it('seriesNext 幽灵胶囊占下一堆叠槽位，node→ghost 虚线边', () => {
     const { nodes, edges } = layoutVersionCanvas([q('a1', 'archon', 100), withNext]);
     const ghost = nodes.find((n) => n.id === 'w1-series-next')!;
     expect(ghost.type).toBe('seriesLink');
-    expect(ghost.position).toEqual({ x: 60 + 400, y: 384 + 56 });
+    expect(ghost.position).toEqual({ x: 60 + 50, y: 384 + 150 });
     expect(ghost.data).toMatchObject({ targetQuestId: 'wx', targetVersion: '4.1', direction: 'next' });
     expect((ghost.data as any).label).toContain('4.1');
     expect(edges).toContainEqual({ id: 'e-w1-w1-series-next', source: 'w1', target: 'w1-series-next', kind: 'series' });
   });
 
-  it('seriesPrev 生成右上幽灵节点与 ghost→node 虚线边', () => {
+  it('seriesPrev 幽灵胶囊占下一堆叠槽位，node→ghost 虚线边', () => {
     const { nodes, edges } = layoutVersionCanvas([q('a1', 'archon', 100), withPrev]);
     const ghost = nodes.find((n) => n.id === 'w1-series-prev')!;
-    expect(ghost.position).toEqual({ x: 60 + 400, y: 384 - 30 });
-    expect(edges).toContainEqual({ id: 'e-w1-series-prev-w1', source: 'w1-series-prev', target: 'w1', kind: 'series' });
+    expect(ghost.position).toEqual({ x: 60 + 50, y: 384 + 150 });
+    expect(edges).toContainEqual({ id: 'e-w1-w1-series-prev', source: 'w1', target: 'w1-series-prev', kind: 'series' });
   });
 
-  it('幽灵节点不参与干线堆叠（后续分支 y 不受影响）', () => {
-    const { nodes } = layoutVersionCanvas([q('a1', 'archon', 100), withNext, q('w2', 'world', 120, 'a1')]);
-    expect(nodes.find((n) => n.id === 'w2')!.position).toEqual({ x: 60, y: 534 });
+  it('幽灵节点占用堆叠槽位，后续分支顺延', () => {
+    const { nodes, edges } = layoutVersionCanvas([q('a1', 'archon', 100), withNext, q('w2', 'world', 120, 'a1')]);
+    expect(nodes.find((n) => n.id === 'w2')!.position).toEqual({ x: 60, y: 384 + 300 });
+    expect(edges).toContainEqual({ id: 'e-w1-series-next-w2', source: 'w1-series-next', target: 'w2' });
+  });
+
+  it('同节点 prev+next 两胶囊依次占两个槽位并串链', () => {
+    const withBoth = {
+      ...q('w1', 'world', 110, 'a1'),
+      seriesPrev: { questId: 'wp', title: '藻海的寻踪', version: '4.0' },
+      seriesNext: { questId: 'wx', title: '未完成的喜剧', version: '4.1' },
+    };
+    const { nodes, edges } = layoutVersionCanvas([q('a1', 'archon', 100), withBoth]);
+    expect(nodes.find((n) => n.id === 'w1-series-prev')!.position).toEqual({ x: 60 + 50, y: 384 + 150 });
+    expect(nodes.find((n) => n.id === 'w1-series-next')!.position).toEqual({ x: 60 + 50, y: 384 + 300 });
+    expect(edges).toContainEqual({ id: 'e-w1-w1-series-prev', source: 'w1', target: 'w1-series-prev', kind: 'series' });
+    expect(edges).toContainEqual({ id: 'e-w1-series-prev-w1-series-next', source: 'w1-series-prev', target: 'w1-series-next', kind: 'series' });
   });
 });

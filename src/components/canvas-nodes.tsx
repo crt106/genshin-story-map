@@ -74,8 +74,6 @@ function BranchFlowNode({ data }: NodeProps) {
       <span className="gi-joint absolute -top-[3px] left-1/2 z-10 -translate-x-1/2" aria-hidden="true" />
       <BranchQuestNode data={data as unknown as CanvasQuestData} />
       <Handle type="source" position={Position.Bottom} id="down" style={handleStyle} />
-      <Handle type="source" position={Position.Right} id="right" style={handleStyle} />
-      <Handle type="target" position={Position.Right} id="right-t" style={handleStyle} />
     </>
   );
 }
@@ -83,9 +81,10 @@ function BranchFlowNode({ data }: NodeProps) {
 function SeriesLinkFlowNode({ data }: NodeProps) {
   return (
     <>
-      <Handle type="target" position={Position.Left} style={handleStyle} />
-      <Handle type="source" position={Position.Left} id="out" style={handleStyle} />
+      <Handle type="target" position={Position.Top} style={handleStyle} />
+      <span className="gi-joint absolute -top-[3px] left-1/2 z-10 -translate-x-1/2" aria-hidden="true" />
       <SeriesLinkNode data={data as unknown as SeriesLinkData} />
+      <Handle type="source" position={Position.Bottom} id="down" style={handleStyle} />
     </>
   );
 }

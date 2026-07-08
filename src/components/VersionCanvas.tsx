@@ -30,11 +30,7 @@ export default function VersionCanvas({ quests }: { quests: CanvasQuestData[] })
     const branchIds = new Set(nodes.filter((n) => n.type === 'branch').map((n) => n.id));
     return edges.map((e) => {
       if (e.kind === 'series') {
-        const fromGhost = e.source.endsWith('-series-prev');
-        return {
-          ...e, type: 'straight', style: seriesEdgeStyle,
-          ...(fromGhost ? { sourceHandle: 'out', targetHandle: 'right-t' } : { sourceHandle: 'right' }),
-        };
+        return { ...e, type: 'straight', style: seriesEdgeStyle, sourceHandle: 'down' };
       }
       return { ...e, type: 'straight', style: edgeStyle, ...(branchIds.has(e.target) ? { sourceHandle: 'down' } : {}) };
     });

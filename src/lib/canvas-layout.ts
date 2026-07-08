@@ -6,9 +6,8 @@ const ARCHON_DX = 560;
 const BRANCH_X_OFFSET = 60;
 const BRANCH_Y0 = 384;
 const BRANCH_DY = 150;
-const SERIES_DX = 400;   // 幽灵节点挂在系列节点右侧
-const SERIES_DY_PREV = -30;
-const SERIES_DY_NEXT = 56;
+// 胶囊宽 260，与分支卡 360 中心对齐：(360-260)/2 = 50
+const SERIES_X_OFFSET = 50;
 
 export interface SeriesLinkData {
   targetQuestId: string; targetVersion: string; label: string; direction: 'prev' | 'next';
@@ -55,31 +54,40 @@ export function layoutVersionCanvas(quests: CanvasQuestData[]): { nodes: CanvasN
     if (prev) edges.push({ id: `e-${prev}-${b.id}`, source: prev, target: b.id });
     lastInStack.set(key, b.id);
 
-    // 跨版本任务线：幽灵节点挂右侧，不进干线堆叠
-    const pos = nodes.at(-1)!.position;
+    // 跨版本任务线：幽灵胶囊纵向融入干线堆叠，占用锚点堆叠的下一个槽位，
+    // 边一律由链上前一个节点指向胶囊，并更新 lastInStack 使后续真实分支从胶囊下方续链。
+    const seriesX = baseX + BRANCH_X_OFFSET + SERIES_X_OFFSET;
     if (b.seriesPrev) {
       const id = `${b.id}-series-prev`;
+      const gidx = stackCount.get(key) ?? 0;
+      stackCount.set(key, gidx + 1);
       nodes.push({
         id, type: 'seriesLink',
-        position: { x: pos.x + SERIES_DX, y: pos.y + SERIES_DY_PREV },
+        position: { x: seriesX, y: BRANCH_Y0 + gidx * BRANCH_DY },
         data: {
           targetQuestId: b.seriesPrev.questId, targetVersion: b.seriesPrev.version,
           label: `← 接 ${b.seriesPrev.version}「${b.seriesPrev.title}」`, direction: 'prev',
         },
       });
-      edges.push({ id: `e-${id}-${b.id}`, source: id, target: b.id, kind: 'series' });
+      const from = lastInStack.get(key)!;
+      edges.push({ id: `e-${from}-${id}`, source: from, target: id, kind: 'series' });
+      lastInStack.set(key, id);
     }
     if (b.seriesNext) {
       const id = `${b.id}-series-next`;
+      const gidx = stackCount.get(key) ?? 0;
+      stackCount.set(key, gidx + 1);
       nodes.push({
         id, type: 'seriesLink',
-        position: { x: pos.x + SERIES_DX, y: pos.y + SERIES_DY_NEXT },
+        position: { x: seriesX, y: BRANCH_Y0 + gidx * BRANCH_DY },
         data: {
           targetQuestId: b.seriesNext.questId, targetVersion: b.seriesNext.version,
           label: `→ 续于 ${b.seriesNext.version}「${b.seriesNext.title}」`, direction: 'next',
         },
       });
-      edges.push({ id: `e-${b.id}-${id}`, source: b.id, target: id, kind: 'series' });
+      const from = lastInStack.get(key)!;
+      edges.push({ id: `e-${from}-${id}`, source: from, target: id, kind: 'series' });
+      lastInStack.set(key, id);
     }
   }
   return { nodes, edges };
