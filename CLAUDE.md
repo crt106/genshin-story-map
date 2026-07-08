@@ -1,0 +1,138 @@
+# CLAUDE.md
+
+本文件给 Claude Code 或其他 AI 编程代理使用。它与 `AGENTS.md` 目标一致：让代理快速理解仓库边界、数据模型和验证方式。
+
+## 仓库概览
+
+`genshin-story-map` 是一个 Astro 静态内容站，用于整理《原神》剧情游玩/观看顺序。核心数据全部在 `content/`，前端页面和交互组件从 Astro Content Collections 读取 YAML/Markdown 生成。
+
+主要技术：
+
+- Astro 7 + React 19
+- TypeScript strict
+- Tailwind CSS 4
+- Astro Content Collections + Zod
+- `@xyflow/react` 版本画布
+- `cytoscape` 关联网络
+- Vitest + Testing Library
+
+## 开发命令
+
+```powershell
+npm install
+npm run dev
+npm test
+npm run check:refs
+npm run build
+```
+
+命令说明：
+
+- `npm run dev`：启动本地开发。
+- `npm test`：运行全量测试。
+- `npm run check:refs`：检查内容引用、任务前置环和业务规则。
+- `npm run build`：执行 `check:refs` 后构建站点。
+- `npm run extract`：读取 `AGD_PATH` 指向的 AnimeGameData，生成任务草稿。
+- `npm run fetch-bili`：补全 B 站视频元数据和封面。
+- `npm run fetch-avatars`：补全角色头像。
+
+## 重要文件
+
+- `package.json`：脚本和依赖。
+- `astro.config.mjs`：Astro、React、Tailwind、Pagefind 集成。
+- `src/content.config.ts`：内容 schema 和引用字段的权威来源。
+- `scripts/check-refs.ts`：构建前引用完整性校验。
+- `src/lib/ref-check.ts`：跨集合引用检查逻辑。
+- `src/lib/graph-check.ts`：任务前置环检测。
+- `src/lib/build-canvas-data.ts`：把 Content Collections 转为画布数据。
+- `src/lib/canvas-layout.ts`：版本画布确定性布局。
+- `src/components/VersionCanvas.tsx`：版本画布 React 岛屿。
+- `docs/superpowers/specs/2026-07-07-genshin-story-map-design.md`：项目设计背景。
+
+## 内容目录
+
+- `content/versions/*.yaml`：版本。
+- `content/quests/*.yaml`：任务。
+- `content/characters/*.yaml`：角色。
+- `content/foreshadows/*.yaml`：伏笔。
+- `content/videos/*.yaml`：视频。
+- `content/pages/*.md`：静态 Markdown 页。
+
+内容 id 等于文件名去扩展名。例如 `content/versions/4.2.yaml` 的 id 是 `4.2`。不要在 YAML 中随意增加未被 schema 接受的字段。
+
+## 引用规则
+
+以 `src/content.config.ts` 为准：
+
+- 任务的 `version` 指向版本 id。
+- 任务的 `anchor`、`prerequisites` 指向任务 id。
+- 任务的 `characters` 指向角色 id。
+- 任务步骤里的 `video`、任务的 `fanworks`、版本的 `pv` 和 `characterDemos` 指向视频 id。
+- 伏笔的 `plantedAt[].quest`、`revealedAt[].quest` 指向任务 id。
+- 伏笔的 `characters` 指向角色 id。
+
+额外业务规则：
+
+- `type: archon` 的任务不能有 `anchor`。
+- `prerequisites` 不能形成环。
+- `series` 用于跨版本任务线。只有一个成员时通常需要确认拼写。
+- 剧透内容使用结构化字段 `spoiler: true`。
+
+## 修改原则
+
+- 优先保持内容数据驱动。新增版本、任务、角色、伏笔、视频时，应优先改 `content/`，不要硬编码到页面组件。
+- 复杂逻辑放 `src/lib/`，页面和组件只做展示和轻量组装。
+- 新增引用字段时，同步更新 `src/content.config.ts`、`src/lib/ref-check.ts` 和相关测试。
+- 新增数据管线能力时，把可测试核心放到 `src/lib/*-core.ts`，CLI 文件只处理文件系统、网络和输出。
+- 版本画布坐标由 `src/lib/canvas-layout.ts` 计算，不要在 YAML 里加手工坐标。
+- UI 文案、注释和用户可见文本使用中文。
+
+## 验证策略
+
+按改动范围选择验证：
+
+- 内容 YAML：至少跑 `npm run check:refs`。
+- schema、引用校验、布局算法、数据转换：跑对应单测，再跑 `npm run check:refs`。
+- Astro 页面、React 组件、CSS：跑 `npm test` 和 `npm run build`。
+- B 站或头像抓取脚本：跑单测；真实网络失败可能是风控，说明现象即可。
+- 搜索、构建、部署相关：跑 `npm run build`。
+
+定向测试示例：
+
+```powershell
+npx vitest run tests/ref-check.test.ts
+npx vitest run tests/canvas-layout.test.ts
+npx vitest run tests/canvas-nodes.test.tsx
+npx vitest run tests/fetch-bili.test.ts
+```
+
+## 不要提交的内容
+
+以下内容已在 `.gitignore` 中排除，也不要手动纳入版本控制：
+
+- `node_modules/`
+- `dist/`
+- `.astro/`
+- `.env`
+- `AnimeGameData/`
+- `animegamedata*/`
+- `content/quests/_drafts/`
+- `*.stackdump`
+
+AnimeGameData 原始数据只作为本地提取输入。视频资源只记录 BV 号和封面快照，站点跳转到 B 站原页面。
+
+## Git 工作流
+
+动手前查看：
+
+```powershell
+git status --short
+```
+
+不要回滚用户已有改动。保持改动聚焦。需要提交时使用 conventional commits：
+
+- `feat: ...`
+- `fix: ...`
+- `docs: ...`
+- `chore: ...`
+
