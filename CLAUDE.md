@@ -78,6 +78,15 @@ npm run build
 - `series` 用于跨版本任务线。只有一个成员时通常需要确认拼写。
 - 剧透内容使用结构化字段 `spoiler: true`。
 
+## 内容建模原则
+
+整理版本内容时，除引用规则外还遵循以下原则：
+
+- **跨版本任务线必须拆分并连线。** 一条任务线（世界任务系列、传说、幕次等）若跨多个版本发布，就按版本拆成多个节点：每个节点 `version` 填各自版本、`anchor` 指向同版本已存在的任务节点（可以是 `archon` 或分支任务）、`series: <线路id>` 标同一线路、`prerequisites` 指向上一节点。`series` 相同的节点会自动按（版本发布日期, order）排成跨版本链，并在画布生成「← 接 / → 续于」幽灵连线节点（逻辑见 `src/lib/series-links.ts`）。只有整条线在单一版本内发布完毕才用单节点。范例：「森林书」四章全部 3.0 发布 → 单节点 `wq-aranyaka-1`；「龙选者的旅迹」跨 5.0/5.2/5.5 → 拆 `wq-dragon-chosen-1/2/3` 三节点 `series: dragon-chosen` 连线。
+- **版本归属取数方式（AGD 不编码版本号）。** 判定某系列各任务属于哪个版本：先 `npm run extract`（读 `AGD_PATH`，默认 `D:/ProgramSource2/AnimeGameData`）生成 `content/quests/_drafts/`，其中 `chapter`/`title`/`order` 是 AGD 权威（`version` 是 `FILLME`，需人工填）。用 `order` 聚簇判分批：order 连续=同批同版本，出现大跳跃的多个簇=跨版本分批。再用官方 wiki/攻略核实每簇的具体版本号——**不要只信历史调研报告**，它可能漏收或拆错（曾把「龙选者的旅迹」误当「旅途 I/II/III」、把整条大型世界任务线漏掉）。
+- **魔神主线节点封面。** 画布 `archon` 节点靠 `cover` 显示 250px 剧情图，缺失则显示 ❖ 占位符。惯例复用该版本 PV 封面 `/covers/videos/v-<主>-<次>-pv.jpg`（1.x–3.x 做法；4.x 用专门截图 `/covers/quests/*.jpg`）。分支节点不显示 cover——`story` 传说任务显示角色侧脸头像（靠角色 `avatar` 字段），`world` 不显示图。
+- **头像/视频抓取取数。** `fetch-avatars` 按角色 YAML 的 `name`（中文）匹配 AGD 解析侧脸图，`name` 必须与 AGD 官方中文名完全一致（如「瓦雷莎」非「瓦蕾莎」）否则抓不到；未实装 NPC（如卡皮塔诺）enka 无侧脸图，`avatar` 留空（前端无 fallback，指向不存在的图会破图）。`fetch-bili` 按 `bv` 抓标题+封面，抓完须核对标题与预期是否一致以排除假 BV。
+
 ## 修改原则
 
 - 优先保持内容数据驱动。新增版本、任务、角色、伏笔、视频时，应优先改 `content/`，不要硬编码到页面组件。
