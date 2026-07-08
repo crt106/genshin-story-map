@@ -1,0 +1,16 @@
+type: event
+title: 未归的熄星
+chapter: 版本限时活动
+version: "1.1"
+region: mondstadt-liyue
+order: 310
+anchor: aq-1-1-1
+note: 限时活动，涉及散兵早期登场与星空伏笔。
+characters:
+  - fischl
+  - mona
+  - wanderer
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

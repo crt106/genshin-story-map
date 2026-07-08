@@ -1,0 +1,18 @@
+type: story
+title: 狮之血
+chapter: 蝎尾鬃狮之章 第一幕
+version: "3.5"
+region: sumeru
+order: 210
+anchor: aq-3-5-1
+duration: 约1.5小时
+characters:
+  - dehya
+  - dunyarzad
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-dehya-demo
+  - when: play
+    label: 做任务

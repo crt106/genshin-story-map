@@ -1,0 +1,17 @@
+type: event
+title: 盛典与慧业
+chapter: 学院庆典
+version: "3.6"
+region: sumeru
+order: 410
+anchor: lq-nahida-2
+characters:
+  - kaveh
+  - faruzan
+  - layla
+  - tighnari
+  - cyno
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

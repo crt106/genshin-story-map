@@ -1,0 +1,24 @@
+type: archon
+title: 迷梦与空幻与欺骗
+chapter: 第三章 第三幕
+version: "3.1"
+region: sumeru
+order: 100
+duration: 约3小时
+characters:
+  - traveler
+  - paimon
+  - cyno
+  - alhaitham
+  - dehya
+  - candace
+  - nahida
+prerequisites:
+  - aq-3-0-2
+steps:
+  - when: before
+    label: 版本PV
+    video: v-3-1-pv
+  - when: play
+    label: 做任务
+cover: /covers/videos/v-3-1-pv.jpg

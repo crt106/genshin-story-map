@@ -1,0 +1,18 @@
+type: story
+title: 鹤与白兔的诉说
+chapter: 雪鹤之章 第一幕
+version: "2.0"
+region: inazuma
+order: 210
+anchor: aq-2-0-1
+duration: 约1.5小时
+characters:
+  - ayaka
+  - thoma
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-ayaka-demo
+  - when: play
+    label: 做任务

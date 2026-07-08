@@ -1,0 +1,25 @@
+type: archon
+title: 虚空鼓动，劫火高扬
+chapter: 第三章 第五幕
+version: "3.2"
+region: sumeru
+order: 100
+duration: 约4小时
+characters:
+  - traveler
+  - paimon
+  - nahida
+  - cyno
+  - alhaitham
+  - dehya
+  - nilou
+  - wanderer
+prerequisites:
+  - aq-3-1-2
+steps:
+  - when: before
+    label: 版本PV
+    video: v-3-2-pv
+  - when: play
+    label: 做任务
+cover: /covers/videos/v-3-2-pv.jpg

@@ -1,0 +1,24 @@
+type: archon
+title: 赤土之王与三朝圣者
+chapter: 第三章 第四幕
+version: "3.1"
+region: sumeru
+order: 110
+duration: 约3小时
+cover: /covers/videos/v-3-1-pv.jpg
+characters:
+  - traveler
+  - paimon
+  - cyno
+  - alhaitham
+  - dehya
+  - candace
+  - nahida
+prerequisites:
+  - aq-3-1-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-3-1-pv
+  - when: play
+    label: 做任务

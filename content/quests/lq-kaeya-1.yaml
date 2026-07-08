@@ -1,0 +1,17 @@
+type: story
+title: 海盗秘宝
+chapter: 孔雀羽之章 第一幕
+version: "1.0"
+region: mondstadt
+order: 220
+anchor: aq-1-0-1
+duration: 约45分钟
+characters:
+  - kaeya
+prerequisites: []
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-0-pv
+  - when: play
+    label: 做任务

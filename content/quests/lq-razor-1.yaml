@@ -1,0 +1,17 @@
+type: story
+title: 卢皮卡的意义
+chapter: 小狼之章 第一幕
+version: "1.0"
+region: mondstadt
+order: 250
+anchor: aq-1-0-3
+duration: 约1小时
+characters:
+  - razor
+prerequisites: []
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-0-pv
+  - when: play
+    label: 做任务

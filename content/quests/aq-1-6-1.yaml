@@ -1,0 +1,19 @@
+type: archon
+title: 振袖秋风问红叶
+chapter: 第二章 序幕
+version: "1.6"
+region: liyue-inazuma
+order: 210
+duration: 约1.5小时
+characters:
+  - kazuha
+  - beidou
+prerequisites:
+  - aq-1-4-1
+steps:
+  - when: before
+    label: 角色演示
+    video: v-kazuha-demo
+  - when: play
+    label: 做任务
+cover: /covers/videos/v-kazuha-demo.jpg

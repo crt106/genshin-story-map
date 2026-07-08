@@ -1,0 +1,23 @@
+type: archon
+title: 不动鸣神，恒常乐土
+chapter: 第二章 第一幕
+version: "2.0"
+region: inazuma
+order: 100
+duration: 约4小时
+characters:
+  - traveler
+  - paimon
+  - ayaka
+  - thoma
+  - yoimiya
+  - raiden-shogun
+prerequisites:
+  - aq-1-6-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-2-0-pv
+  - when: play
+    label: 做任务
+cover: /covers/videos/v-2-0-pv.jpg

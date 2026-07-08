@@ -1,0 +1,17 @@
+type: story
+title: 槐柯胡蝶，傩佑之梦
+chapter: 金翅鹏王之章 第一幕
+version: "1.3"
+region: liyue
+order: 110
+duration: 约1.5小时
+characters:
+  - xiao
+prerequisites:
+  - aq-1-1-1
+steps:
+  - when: before
+    label: 角色演示
+    video: v-xiao-demo
+  - when: play
+    label: 做任务

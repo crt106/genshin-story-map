@@ -1,0 +1,15 @@
+type: world
+title: 山中之物
+chapter: 龙脊雪山核心世界任务
+version: "1.2"
+region: mondstadt
+order: 210
+anchor: lq-albedo-1
+duration: 约2小时
+characters:
+  - albedo
+series: dragonspine
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

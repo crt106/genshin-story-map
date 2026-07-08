@@ -1,0 +1,17 @@
+type: story
+title: 匪石
+chapter: 古闻之章 第二幕
+version: "1.5"
+region: liyue
+order: 110
+duration: 约1.5小时
+characters:
+  - zhongli
+prerequisites:
+  - lq-zhongli-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-5-pv
+  - when: play
+    label: 做任务

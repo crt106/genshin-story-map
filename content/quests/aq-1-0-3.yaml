@@ -1,0 +1,22 @@
+type: archon
+title: 巨龙与自由之歌
+chapter: 序章 第三幕
+version: "1.0"
+region: mondstadt
+order: 120
+duration: 约3小时
+cover: /covers/videos/v-1-0-pv.jpg
+characters:
+  - traveler
+  - paimon
+  - diluc
+  - jean
+  - venti
+prerequisites:
+  - aq-1-0-2
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-0-pv
+  - when: play
+    label: 做任务

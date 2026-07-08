@@ -1,0 +1,17 @@
+type: story
+title: 余温
+chapter: 智慧主之章 第一幕
+version: "3.2"
+region: sumeru
+order: 210
+anchor: aq-3-2-1
+duration: 约1.5小时
+characters:
+  - nahida
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-nahida-demo
+  - when: play
+    label: 做任务

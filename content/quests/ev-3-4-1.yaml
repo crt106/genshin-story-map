@@ -1,0 +1,17 @@
+type: event
+title: 磬弦奏华夜
+chapter: 海灯节
+version: "3.4"
+region: liyue
+order: 310
+anchor: lq-alhaitham-1
+characters:
+  - yaoyao
+  - yunjin
+  - xinyan
+  - hu-tao
+  - venti
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

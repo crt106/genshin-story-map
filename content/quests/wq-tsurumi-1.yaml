@@ -1,0 +1,16 @@
+type: world
+title: 雾海纪行
+chapter: 鹤观核心世界任务
+version: "2.2"
+region: inazuma
+order: 110
+duration: 约4小时
+characters:
+  - traveler
+prerequisites: []
+steps:
+  - when: before
+    label: 版本PV
+    video: v-2-2-pv
+  - when: play
+    label: 做任务

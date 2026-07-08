@@ -1,0 +1,17 @@
+type: event
+title: 皑尘与雪影
+chapter: 龙脊雪山活动
+version: "2.3"
+region: mondstadt
+order: 210
+anchor: lq-itto-1
+characters:
+  - albedo
+  - eula
+  - amber
+  - bennett
+series: dragonspine
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

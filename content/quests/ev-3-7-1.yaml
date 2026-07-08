@@ -1,0 +1,18 @@
+type: event
+title: 决斗！召唤之巅！
+chapter: 七圣召唤巡回赛
+version: "3.7"
+region: teyvat
+order: 210
+anchor: lq-yoimiya-2
+duration: 约2.5小时
+characters:
+  - charlotte
+  - kazuha
+  - kokomi
+  - itto
+  - cyno
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

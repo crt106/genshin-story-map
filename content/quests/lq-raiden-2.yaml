@@ -1,0 +1,18 @@
+type: story
+title: 须臾百梦
+chapter: 天下人之章 第二幕
+version: "2.5"
+region: inazuma
+order: 110
+duration: 约2小时
+characters:
+  - raiden-shogun
+  - yae-miko
+prerequisites:
+  - lq-raiden-1
+steps:
+  - when: before
+    label: 角色演示
+    video: v-raiden-demo
+  - when: play
+    label: 做任务

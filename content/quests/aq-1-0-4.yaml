@@ -1,0 +1,23 @@
+type: archon
+title: 浮世浮生千岩间
+chapter: 第一章 第一幕
+version: "1.0"
+region: liyue
+order: 130
+duration: 约3小时
+cover: /covers/videos/v-1-0-pv.jpg
+characters:
+  - traveler
+  - paimon
+  - zhongli
+  - tartaglia
+  - ningguang
+  - keqing
+prerequisites:
+  - aq-1-0-3
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-0-pv
+  - when: play
+    label: 做任务

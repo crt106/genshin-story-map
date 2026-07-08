@@ -1,0 +1,15 @@
+type: event
+title: 三界路飨祭
+chapter: 渊下宫限时活动
+version: "2.5"
+region: inazuma
+order: 310
+anchor: lq-raiden-2
+characters:
+  - kokomi
+  - traveler
+series: enkanomiya
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

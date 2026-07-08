@@ -1,0 +1,16 @@
+type: event
+title: 风花节
+chapter: 风花的邀约
+version: "1.4"
+region: mondstadt
+order: 210
+anchor: aq-1-4-1
+characters:
+  - venti
+  - jean
+  - kaeya
+  - rosaria
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

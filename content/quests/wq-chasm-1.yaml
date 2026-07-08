@@ -1,0 +1,14 @@
+type: world
+title: 层岩巨渊深游记
+chapter: 层岩巨渊核心世界任务
+version: "2.6"
+region: liyue
+order: 310
+anchor: aq-2-6-1
+duration: 约4小时
+characters:
+  - traveler
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

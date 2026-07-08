@@ -1,0 +1,17 @@
+type: story
+title: 赤金魂
+chapter: 天牛之章 第一幕
+version: "2.3"
+region: inazuma
+order: 110
+duration: 约1.5小时
+characters:
+  - itto
+  - gorou
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-itto-demo
+  - when: play
+    label: 做任务

@@ -1,0 +1,16 @@
+type: event
+title: 飞彩镌流年
+chapter: 海灯节
+version: "2.4"
+region: liyue
+order: 310
+anchor: aq-2-4-1
+characters:
+  - keqing
+  - ningguang
+  - shenhe
+  - yunjin
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

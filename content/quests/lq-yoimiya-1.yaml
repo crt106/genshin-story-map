@@ -1,0 +1,17 @@
+type: story
+title: 如梦如电的隽永
+chapter: 琉金之章 第一幕
+version: "2.0"
+region: inazuma
+order: 220
+anchor: aq-2-0-1
+duration: 约1.5小时
+characters:
+  - yoimiya
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-yoimiya-demo
+  - when: play
+    label: 做任务

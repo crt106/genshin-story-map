@@ -1,0 +1,22 @@
+type: archon
+title: 千朵玫瑰带来的黎明
+chapter: 第三章 第二幕
+version: "3.0"
+region: sumeru
+order: 110
+duration: 约3.5小时
+cover: /covers/videos/v-3-0-pv.jpg
+characters:
+  - traveler
+  - paimon
+  - nilou
+  - nahida
+  - dehya
+prerequisites:
+  - aq-3-0-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-3-0-pv
+  - when: play
+    label: 做任务

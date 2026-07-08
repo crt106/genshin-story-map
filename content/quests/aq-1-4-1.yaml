@@ -1,0 +1,22 @@
+type: archon
+title: 我们终将重逢
+chapter: 第一章 第四幕
+version: "1.4"
+region: mondstadt-liyue
+order: 100
+duration: 约2小时
+characters:
+  - traveler
+  - paimon
+  - dainsleif
+prerequisites:
+  - aq-1-1-1
+  - wq-dainsleif-1
+series: dainsleif
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-4-pv
+  - when: play
+    label: 做任务
+cover: /covers/videos/v-1-4-pv.jpg

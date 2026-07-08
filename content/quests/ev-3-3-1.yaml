@@ -1,0 +1,16 @@
+type: event
+title: 秋津森夜试胆会
+chapter: 版本限时活动
+version: "3.3"
+region: inazuma
+order: 210
+anchor: aq-3-3-1
+characters:
+  - itto
+  - heizou
+  - ayaka
+  - yoimiya
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

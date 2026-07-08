@@ -1,0 +1,17 @@
+type: story
+title: 乌合的虚像
+chapter: 天隼之章 第一幕
+version: "3.4"
+region: sumeru
+order: 110
+duration: 约1.5小时
+characters:
+  - alhaitham
+  - kaveh
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-alhaitham-demo
+  - when: play
+    label: 做任务

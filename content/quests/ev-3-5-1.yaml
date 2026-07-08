@@ -1,0 +1,17 @@
+type: event
+title: 风花的呼吸
+chapter: 风花节
+version: "3.5"
+region: mondstadt
+order: 310
+anchor: aq-3-5-1
+characters:
+  - collei
+  - sucrose
+  - tighnari
+  - cyno
+  - mika
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

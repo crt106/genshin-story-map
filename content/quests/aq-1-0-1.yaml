@@ -1,0 +1,23 @@
+type: archon
+title: 捕风的异乡人
+chapter: 序章 第一幕
+version: "1.0"
+region: mondstadt
+order: 100
+duration: 约2.5小时
+characters:
+  - traveler
+  - paimon
+  - amber
+  - kaeya
+  - lisa
+  - jean
+  - venti
+prerequisites: []
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-0-pv
+  - when: play
+    label: 做任务
+cover: /covers/videos/v-1-0-pv.jpg

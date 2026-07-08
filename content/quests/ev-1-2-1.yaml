@@ -1,0 +1,15 @@
+type: event
+title: 白垩与黑龙
+chapter: 版本限时活动
+version: "1.2"
+region: mondstadt
+order: 310
+anchor: lq-albedo-1
+note: 限时活动，龙脊雪山与杜林相关剧情。
+characters:
+  - albedo
+  - sucrose
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

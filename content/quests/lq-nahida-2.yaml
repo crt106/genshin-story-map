@@ -1,0 +1,17 @@
+type: story
+title: 归乡
+chapter: 智慧主之章 第二幕
+version: "3.6"
+region: sumeru
+order: 110
+duration: 约1.5小时
+characters:
+  - nahida
+prerequisites:
+  - lq-nahida-1
+steps:
+  - when: before
+    label: 角色演示
+    video: v-nahida-demo
+  - when: play
+    label: 做任务

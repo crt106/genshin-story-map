@@ -1,0 +1,18 @@
+type: event
+title: 堇庭华彩
+chapter: 光华容彩祭
+version: "2.6"
+region: inazuma
+order: 410
+anchor: lq-ayato-1
+characters:
+  - ayato
+  - ayaka
+  - kazuha
+  - albedo
+  - xingqiu
+  - venti
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

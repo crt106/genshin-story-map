@@ -1,0 +1,16 @@
+type: event
+title: 海灯节
+chapter: 明霄升海平
+version: "1.3"
+region: liyue
+order: 310
+anchor: lq-xiao-1
+characters:
+  - xiao
+  - keqing
+  - xiangling
+  - ningguang
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

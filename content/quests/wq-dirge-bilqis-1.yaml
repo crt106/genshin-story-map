@@ -1,0 +1,16 @@
+type: world
+title: 比勒琪丝的哀歌
+chapter: 须弥沙漠核心世界任务
+version: "3.4"
+region: sumeru
+order: 210
+anchor: lq-alhaitham-1
+duration: 约5小时
+characters:
+  - traveler
+series: desert-jeht
+prerequisites:
+  - wq-golden-slumber-1
+steps:
+  - when: play
+    label: 做任务

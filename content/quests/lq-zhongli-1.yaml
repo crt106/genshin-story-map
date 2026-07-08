@@ -1,0 +1,17 @@
+type: story
+title: 盐花
+chapter: 古闻之章 第一幕
+version: "1.1"
+region: liyue
+order: 220
+anchor: aq-1-1-1
+duration: 约1.5小时
+characters:
+  - zhongli
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-zhongli-demo
+  - when: play
+    label: 做任务

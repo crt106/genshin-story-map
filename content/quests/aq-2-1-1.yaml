@@ -1,0 +1,24 @@
+type: archon
+title: 千手百眼，天下人间
+chapter: 第二章 第三幕
+version: "2.1"
+region: inazuma
+order: 100
+duration: 约4小时
+characters:
+  - traveler
+  - paimon
+  - raiden-shogun
+  - yae-miko
+  - kokomi
+  - kujou-sara
+  - kazuha
+prerequisites:
+  - aq-2-0-2
+steps:
+  - when: before
+    label: 版本PV
+    video: v-2-1-pv
+  - when: play
+    label: 做任务
+cover: /covers/videos/v-2-1-pv.jpg

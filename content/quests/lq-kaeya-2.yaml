@@ -1,0 +1,17 @@
+type: story
+title: 鬼话与甜酒
+chapter: 邀约事件 凯亚 第一幕
+version: "3.8"
+region: mondstadt-sumeru
+order: 210
+anchor: ev-3-8-1
+duration: 约1小时
+characters:
+  - kaeya
+prerequisites: []
+steps:
+  - when: before
+    label: 版本PV
+    video: v-3-8-pv
+  - when: play
+    label: 做任务

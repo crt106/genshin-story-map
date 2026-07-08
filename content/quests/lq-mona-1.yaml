@@ -1,0 +1,18 @@
+type: story
+title: 在此世的星空之外
+chapter: 映天之章 第一幕
+version: "1.0"
+region: mondstadt
+order: 280
+anchor: aq-1-0-3
+duration: 约1小时
+characters:
+  - mona
+  - klee
+prerequisites: []
+steps:
+  - when: before
+    label: 版本PV
+    video: v-1-0-pv
+  - when: play
+    label: 做任务

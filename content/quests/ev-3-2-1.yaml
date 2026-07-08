@@ -1,0 +1,15 @@
+type: event
+title: 智巧灵蕈大竞逐
+chapter: 版本限时活动
+version: "3.2"
+region: sumeru
+order: 310
+anchor: aq-3-2-1
+characters:
+  - layla
+  - dori
+  - yae-miko
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

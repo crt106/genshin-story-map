@@ -1,0 +1,21 @@
+type: event
+title: 远海诗夏游纪
+chapter: 金苹果群岛再临
+version: "2.8"
+region: mondstadt-inazuma
+order: 210
+anchor: lq-kazuha-1
+duration: 约3小时
+characters:
+  - kazuha
+  - fischl
+  - mona
+  - xinyan
+  - venti
+prerequisites: []
+steps:
+  - when: before
+    label: 版本PV
+    video: v-2-8-pv
+  - when: play
+    label: 做任务

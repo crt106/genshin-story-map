@@ -1,0 +1,17 @@
+type: story
+title: 陌野不识故人
+chapter: 枫红之章 第一幕
+version: "2.8"
+region: inazuma
+order: 110
+duration: 约1.5小时
+characters:
+  - kazuha
+prerequisites:
+  - aq-2-1-1
+steps:
+  - when: before
+    label: 角色演示
+    video: v-kazuha-demo
+  - when: play
+    label: 做任务

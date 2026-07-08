@@ -1,0 +1,19 @@
+type: story
+title: 梧桐一叶落
+chapter: 神守柏之章 第一幕
+version: "2.6"
+region: inazuma
+order: 210
+anchor: aq-2-6-1
+duration: 约1.5小时
+characters:
+  - ayato
+  - ayaka
+  - thoma
+prerequisites: []
+steps:
+  - when: before
+    label: 角色演示
+    video: v-ayato-demo
+  - when: play
+    label: 做任务

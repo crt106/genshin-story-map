@@ -1,0 +1,17 @@
+type: story
+title: 拾星之旅
+chapter: 琉金之章 第二幕
+version: "3.7"
+region: sumeru-inazuma
+order: 110
+duration: 约1.5小时
+characters:
+  - yoimiya
+prerequisites:
+  - lq-yoimiya-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-3-7-pv
+  - when: play
+    label: 做任务

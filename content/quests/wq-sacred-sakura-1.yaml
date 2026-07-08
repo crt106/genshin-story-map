@@ -1,0 +1,15 @@
+type: world
+title: 神樱大祓
+chapter: 鸣神岛核心世界任务
+version: "2.0"
+region: inazuma
+order: 310
+anchor: aq-2-0-1
+duration: 约3小时
+characters:
+  - traveler
+series: inazuma-world
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务

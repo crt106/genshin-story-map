@@ -1,0 +1,15 @@
+type: event
+title: 韶光抚月
+chapter: 逐月节
+version: "2.1"
+region: liyue
+order: 310
+anchor: aq-2-1-1
+characters:
+  - xiangling
+  - keqing
+  - ningguang
+prerequisites: []
+steps:
+  - when: play
+    label: 做任务
