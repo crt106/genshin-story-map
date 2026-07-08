@@ -1,0 +1,11 @@
+type: archon
+title: 命定将焚的虹光
+chapter: 第五章 第四幕·命定将焚的虹光
+version: "5.1"
+region: natlan
+order: 200
+duration: 约2.5小时
+characters: [traveler, paimon, mavuika, capitano]
+prerequisites: [aq-5-1-1]
+steps:
+  - { when: play, label: 做任务 }

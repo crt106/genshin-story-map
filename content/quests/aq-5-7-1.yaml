@@ -1,0 +1,12 @@
+type: archon
+title: 你存在的时空
+chapter: 第五章 第六幕·你存在的时空
+version: "5.7"
+region: natlan
+order: 100
+duration: 约2小时
+characters: [traveler, paimon, skirk]
+prerequisites: [aq-5-6-1]
+steps:
+  - { when: before, label: 版本PV, video: v-5-7-pv }
+  - { when: play, label: 做任务 }

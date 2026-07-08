@@ -1,0 +1,11 @@
+type: archon
+title: 黑石湮落白石下
+chapter: 第五章 第二幕·黑石湮落白石下
+version: "5.0"
+region: natlan
+order: 200
+duration: 约2.5小时
+characters: [traveler, paimon, mavuika, xilonen, capitano]
+prerequisites: [aq-5-0-1]
+steps:
+  - { when: play, label: 做任务 }

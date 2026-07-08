@@ -1,0 +1,12 @@
+type: archon
+title: 镜与谜烟的彼方
+chapter: 第五章 第三幕·镜与谜烟的彼方
+version: "5.1"
+region: natlan
+order: 100
+duration: 约1.5小时
+characters: [traveler, paimon, xilonen, mualani]
+prerequisites: [aq-5-0-2]
+steps:
+  - { when: before, label: 版本PV, video: v-5-1-pv }
+  - { when: play, label: 做任务 }
