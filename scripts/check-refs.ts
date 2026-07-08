@@ -51,6 +51,15 @@ const db: RefDb = {
 };
 errors.push(...checkReferences(db));
 
+// 4) series 孤儿检测：全库只出现一次的 series 多半是打错了字（仅警告，不阻断构建）
+const seriesCount = new Map<string, number>();
+for (const data of Object.values(quests)) {
+  if (data.series) seriesCount.set(data.series, (seriesCount.get(data.series) ?? 0) + 1);
+}
+for (const [s, n] of seriesCount) {
+  if (n === 1) console.warn(`警告: series "${s}" 只有一个成员，请确认不是拼写错误`);
+}
+
 if (errors.length) {
   console.error('引用校验失败:\n' + errors.map((e) => `  - ${e}`).join('\n'));
   process.exit(1);
