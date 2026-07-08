@@ -1,0 +1,11 @@
+type: story
+title: 花之归尘，羽之将坠
+chapter: 部族纪闻·花羽会
+version: "5.2"
+region: natlan
+order: 120
+note: 纳塔部族纪闻·花羽会
+characters: [chasca]
+steps:
+  - { when: before, label: 角色PV「爱与和平」, video: v-chasca-demo }
+  - { when: play, label: 做任务 }

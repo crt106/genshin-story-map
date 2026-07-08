@@ -1,0 +1,11 @@
+type: story
+title: 流泉所归之处
+chapter: 部族纪闻·流泉之众
+version: "5.0"
+region: natlan
+order: 120
+note: 纳塔部族纪闻·流泉之众（跨版本连载，精确分幕以游戏内为准）
+characters: [mualani]
+steps:
+  - { when: before, label: 角色预告「最佳观光体验」, video: v-mualani-demo }
+  - { when: play, label: 做任务 }

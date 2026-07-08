@@ -1,0 +1,11 @@
+type: world
+title: 流燃的源火
+chapter: 纳塔世界任务
+version: "5.3"
+region: natlan
+order: 300
+anchor: aq-5-3-1
+duration: 约1.5小时
+characters: [traveler]
+steps:
+  - { when: play, label: 做任务 }

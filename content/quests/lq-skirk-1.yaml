@@ -1,0 +1,12 @@
+type: story
+title: 星与夜的低语
+chapter: 磷星之章 第一幕
+version: "5.7"
+region: nod-krai
+order: 110
+duration: 约1小时
+note: 深渊剑客丝柯克的传说任务（章名待核实）
+characters: [skirk]
+steps:
+  - { when: before, label: 角色预告「寰墟之叹」, video: v-skirk-demo }
+  - { when: play, label: 做任务 }

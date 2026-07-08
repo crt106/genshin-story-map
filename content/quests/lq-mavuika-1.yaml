@@ -1,0 +1,13 @@
+type: story
+title: 正如那烈日
+chapter: 不败阳焰之章 第一幕
+version: "5.3"
+region: natlan
+order: 110
+duration: 约1小时
+note: 纳塔火神玛薇卡的传说任务，需完成第五幕后开启
+characters: [mavuika]
+prerequisites: [aq-5-3-1]
+steps:
+  - { when: before, label: 角色预告「灼火之心」, video: v-mavuika-demo }
+  - { when: play, label: 做任务 }

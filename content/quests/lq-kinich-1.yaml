@@ -1,0 +1,11 @@
+type: story
+title: 尤潘基的回火
+chapter: 部族纪闻·悬木人
+version: "5.0"
+region: natlan
+order: 130
+note: 纳塔部族纪闻·悬木人（跨版本连载）
+characters: [kinich, ifa]
+steps:
+  - { when: before, label: 角色PV「生意」, video: v-kinich-demo }
+  - { when: play, label: 做任务 }

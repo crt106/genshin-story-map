@@ -1,0 +1,12 @@
+type: story
+title: 珍上至珍
+chapter: 香糕塔之章 第一幕
+version: "5.6"
+region: fontaine
+order: 110
+duration: 约1小时
+note: 枫丹传奇料理长爱可菲的传说任务
+characters: [escoffier]
+steps:
+  - { when: before, label: 角色预告「美味交响」, video: v-escoffier-demo }
+  - { when: play, label: 做任务 }

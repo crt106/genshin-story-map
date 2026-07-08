@@ -1,0 +1,10 @@
+type: story
+title: 流淌着色彩的回忆
+chapter: 部族纪闻·烟谜主
+version: "5.2"
+region: natlan
+order: 130
+note: 纳塔部族纪闻·烟谜主（跨 5.2-5.3，部族归属与分幕待核实）
+characters: [ororon]
+steps:
+  - { when: play, label: 做任务 }

@@ -1,0 +1,12 @@
+type: story
+title: 食梦者的忧郁
+chapter: 貘枕之章 第一幕
+version: "5.4"
+region: inazuma
+order: 110
+duration: 约1小时
+note: 稻妻梦境妖狐梦见月瑞希的传说任务
+characters: [yumemizuki-mizuki]
+steps:
+  - { when: before, label: 角色预告, video: v-mizuki-demo }
+  - { when: play, label: 做任务 }
