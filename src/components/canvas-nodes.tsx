@@ -1,5 +1,6 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react';
 import type { CanvasQuestData } from '@/lib/canvas-types';
+import type { SeriesLinkData } from '@/lib/canvas-layout';
 
 export function ArchonQuestNode({ data }: { data: CanvasQuestData }) {
   return (
@@ -41,6 +42,18 @@ export function BranchQuestNode({ data }: { data: CanvasQuestData }) {
   );
 }
 
+/* 跨版本任务线幽灵节点：虚线胶囊，点击由 <a> 原生跳转到目标版本并携带 focus 参数 */
+export function SeriesLinkNode({ data }: { data: SeriesLinkData }) {
+  return (
+    <a
+      href={`/versions/${data.targetVersion}?focus=${data.targetQuestId}`}
+      className="glow-hover block w-[260px] cursor-pointer rounded-full border border-dashed border-[#7aa0d9]/70 bg-[#101622]/85 px-4 py-2 text-center text-xs tracking-wide text-[#a9c3ea]"
+    >
+      {data.label}
+    </a>
+  );
+}
+
 /* React Flow 包装：隐形连接点 + 顶部菱形接头（连线交点装饰） */
 const handleStyle = { opacity: 0 } as const;
 
@@ -61,8 +74,20 @@ function BranchFlowNode({ data }: NodeProps) {
       <span className="gi-joint absolute -top-[3px] left-1/2 z-10 -translate-x-1/2" aria-hidden="true" />
       <BranchQuestNode data={data as unknown as CanvasQuestData} />
       <Handle type="source" position={Position.Bottom} id="down" style={handleStyle} />
+      <Handle type="source" position={Position.Right} id="right" style={handleStyle} />
+      <Handle type="target" position={Position.Right} id="right-t" style={handleStyle} />
     </>
   );
 }
 
-export const nodeTypes = { archon: ArchonFlowNode, branch: BranchFlowNode };
+function SeriesLinkFlowNode({ data }: NodeProps) {
+  return (
+    <>
+      <Handle type="target" position={Position.Left} style={handleStyle} />
+      <Handle type="source" position={Position.Left} id="out" style={handleStyle} />
+      <SeriesLinkNode data={data as unknown as SeriesLinkData} />
+    </>
+  );
+}
+
+export const nodeTypes = { archon: ArchonFlowNode, branch: BranchFlowNode, seriesLink: SeriesLinkFlowNode };

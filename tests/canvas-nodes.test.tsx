@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { SpoilerProvider } from '@/components/spoiler';
-import { ArchonQuestNode, BranchQuestNode } from '@/components/canvas-nodes';
+import { ArchonQuestNode, BranchQuestNode, SeriesLinkNode } from '@/components/canvas-nodes';
 import type { CanvasQuestData } from '@/lib/canvas-types';
 
 const base: CanvasQuestData = {
@@ -29,5 +29,16 @@ describe('画布节点', () => {
     </SpoilerProvider>);
     expect(screen.getByText('玛拉之水')).toBeInTheDocument();
     expect(screen.getByText('建议在5.2前做完')).toBeInTheDocument();
+  });
+});
+
+describe('SeriesLinkNode', () => {
+  it('渲染跳转链接并携带 focus 参数', () => {
+    render(<SeriesLinkNode data={{
+      targetQuestId: 'wq-unfinished-comedy-1', targetVersion: '4.1',
+      label: '→ 续于 4.1「未完成的喜剧」', direction: 'next',
+    }} />);
+    const a = screen.getByRole('link', { name: '→ 续于 4.1「未完成的喜剧」' });
+    expect(a).toHaveAttribute('href', '/versions/4.1?focus=wq-unfinished-comedy-1');
   });
 });
