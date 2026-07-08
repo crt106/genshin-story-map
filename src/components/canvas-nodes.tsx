@@ -29,9 +29,9 @@ export function BranchQuestNode({ data }: { data: CanvasQuestData }) {
   return (
     <div className="glow-hover w-[360px] cursor-pointer pb-2">
       <div className={`title-bar flex items-center gap-2.5 px-3.5 py-2.5 ${data.type === 'world' ? 'border-l-[#7aa0d9]' : ''}`}>
-        {data.avatar && (
-          <img src={data.avatar} alt=""
-            className="h-9 w-9 rounded-full border border-[#d9b96a]/60 object-cover shadow-sm" />
+        {data.type === 'story' && data.avatar && (
+          <img src={data.avatar} alt="" data-testid="side-avatar"
+            className="relative z-10 -my-2.5 h-[52px] w-[52px] shrink-0 object-contain object-bottom drop-shadow-[0_2px_4px_rgba(10,12,40,.55)]" />
         )}
         <span className="font-semibold tracking-wide">{data.title}</span>
         {data.duration && <span className="relative z-10 ml-auto text-xs text-[#9a8a64]">{data.duration}</span>}

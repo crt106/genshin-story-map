@@ -32,6 +32,20 @@ describe('画布节点', () => {
   });
 });
 
+describe('分支卡头像', () => {
+  const withAvatar = { ...base, id: 's1', title: '被遗忘的怪盗', avatar: '/avatars/lyney.png' };
+
+  it('story 类型显示侧脸头像', () => {
+    render(<SpoilerProvider><BranchQuestNode data={{ ...withAvatar, type: 'story' }} /></SpoilerProvider>);
+    expect(screen.getByTestId('side-avatar')).toHaveAttribute('src', '/avatars/lyney.png');
+  });
+
+  it('world 类型即使有 avatar 也不显示头像', () => {
+    render(<SpoilerProvider><BranchQuestNode data={{ ...withAvatar, type: 'world' }} /></SpoilerProvider>);
+    expect(screen.queryByTestId('side-avatar')).toBeNull();
+  });
+});
+
 describe('SeriesLinkNode', () => {
   it('渲染跳转链接并携带 focus 参数', () => {
     render(<SeriesLinkNode data={{
