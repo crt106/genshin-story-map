@@ -6,12 +6,18 @@ const ARCHON_DX = 560;
 const BRANCH_X_OFFSET = 60;
 const BRANCH_Y0 = 384;
 const BRANCH_DY = 150;
+const SERIES_DX = 400;   // 幽灵节点挂在系列节点右侧
+const SERIES_DY_PREV = -30;
+const SERIES_DY_NEXT = 56;
 
-export interface CanvasNode {
-  id: string; type: 'archon' | 'branch';
-  position: { x: number; y: number }; data: CanvasQuestData;
+export interface SeriesLinkData {
+  targetQuestId: string; targetVersion: string; label: string; direction: 'prev' | 'next';
 }
-export interface CanvasEdge { id: string; source: string; target: string }
+export interface CanvasNode {
+  id: string; type: 'archon' | 'branch' | 'seriesLink';
+  position: { x: number; y: number }; data: CanvasQuestData | SeriesLinkData;
+}
+export interface CanvasEdge { id: string; source: string; target: string; kind?: 'series' }
 
 export function layoutVersionCanvas(quests: CanvasQuestData[]): { nodes: CanvasNode[]; edges: CanvasEdge[] } {
   const sorted = [...quests].sort((a, b) => a.order - b.order);
@@ -48,6 +54,33 @@ export function layoutVersionCanvas(quests: CanvasQuestData[]): { nodes: CanvasN
     const prev = lastInStack.get(key) ?? anchorId;
     if (prev) edges.push({ id: `e-${prev}-${b.id}`, source: prev, target: b.id });
     lastInStack.set(key, b.id);
+
+    // 跨版本任务线：幽灵节点挂右侧，不进干线堆叠
+    const pos = nodes.at(-1)!.position;
+    if (b.seriesPrev) {
+      const id = `${b.id}-series-prev`;
+      nodes.push({
+        id, type: 'seriesLink',
+        position: { x: pos.x + SERIES_DX, y: pos.y + SERIES_DY_PREV },
+        data: {
+          targetQuestId: b.seriesPrev.questId, targetVersion: b.seriesPrev.version,
+          label: `← 接 ${b.seriesPrev.version}「${b.seriesPrev.title}」`, direction: 'prev',
+        },
+      });
+      edges.push({ id: `e-${id}-${b.id}`, source: id, target: b.id, kind: 'series' });
+    }
+    if (b.seriesNext) {
+      const id = `${b.id}-series-next`;
+      nodes.push({
+        id, type: 'seriesLink',
+        position: { x: pos.x + SERIES_DX, y: pos.y + SERIES_DY_NEXT },
+        data: {
+          targetQuestId: b.seriesNext.questId, targetVersion: b.seriesNext.version,
+          label: `→ 续于 ${b.seriesNext.version}「${b.seriesNext.title}」`, direction: 'next',
+        },
+      });
+      edges.push({ id: `e-${b.id}-${id}`, source: b.id, target: id, kind: 'series' });
+    }
   }
   return { nodes, edges };
 }
