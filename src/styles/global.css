@@ -317,6 +317,15 @@
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.12));
 }
 
+/* 横向媒体条滚动条：细金色，仅内容溢出时出现 */
+.gi-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 181, 99, 0.45) rgba(255, 255, 255, 0.06);
+}
+.gi-scroll:hover {
+  scrollbar-color: rgba(226, 181, 99, 0.7) rgba(255, 255, 255, 0.08);
+}
+
 /* ============ 徽章 / 标签 ============ */
 .gi-badge {
   display: inline-flex;
