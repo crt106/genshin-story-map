@@ -36,6 +36,7 @@ const quests = defineCollection({
     region: z.string(),
     order: z.number(),
     anchor: reference('quests').optional(), // 非 archon 任务悬挂的主线节点
+    series: z.string().optional(), // 跨版本任务线 id（如 narzissenkreuz），同 id 自动成链
     cover: z.string().optional(),
     duration: z.string().optional(),
     note: z.string().optional(),
