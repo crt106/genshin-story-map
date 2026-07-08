@@ -13,6 +13,7 @@
     "check:refs": "tsx scripts/check-refs.ts",
     "extract": "tsx scripts/extract-quests.ts",
     "fetch-bili": "tsx scripts/fetch-bili.ts",
+    "fetch-avatars": "tsx scripts/fetch-avatars.ts",
     "test": "vitest run"
   },
   "license": "UNLICENSED",
