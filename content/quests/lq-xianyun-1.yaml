@@ -1,0 +1,13 @@
+type: story
+title: 千里月明
+chapter: 闲鹤之章 第一幕
+version: "4.4"
+region: liyue
+order: 100
+duration: 约1.5小时
+note: 留云借风真君化名「闲云」入世，海灯节期间的仙凡故事
+characters: [xianyun]
+steps:
+  - { when: before, label: 角色演示, video: v-xianyun-demo }
+  - { when: before, label: 角色PV「玄巧灵心」, video: v-xianyun-pv }
+  - { when: play, label: 做任务 }

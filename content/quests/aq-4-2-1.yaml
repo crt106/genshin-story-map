@@ -1,0 +1,15 @@
+type: archon
+title: 罪人舞步旋
+chapter: 第四章 第五幕
+version: "4.2"
+region: fontaine
+order: 100
+cover: /covers/quests/aq-4-2-1.jpg
+duration: 约4小时
+characters: [furina, neuvillette, navia, clorinde, charlotte, wriothesley]
+prerequisites: [aq-4-1-2]
+steps:
+  - { when: before, label: 版本PV, video: v-4-2-pv }
+  - { when: play, label: 做任务 }
+  - { when: after, label: 角色PV「戏中人」, video: v-furina-pv, spoiler: true }
+  - { when: after, label: 剧情EP「轻涟」, video: v-furina-ep, spoiler: true }

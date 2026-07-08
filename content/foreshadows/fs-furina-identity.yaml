@@ -2,5 +2,7 @@ title: 芙宁娜的「神性」之谜
 plantedAt:
   - { quest: aq-4-0-1, desc: 庭审上的水神言行浮夸，独处时却难掩疲惫，与「神」的形象格格不入 }
   - { quest: aq-4-0-2, desc: 「水的女儿」的预言与水神之罪被反复提及，芙宁娜讳莫如深 }
-revealedAt: []
+revealedAt:
+  - { quest: aq-4-2-1, desc: 真正的水神是芙卡洛斯，「芙宁娜」是代神受审的凡人，独自上演了五百年的独角戏 }
+  - { quest: lq-furina-1, desc: 从芙宁娜自己的视角回望五百年煎熬，与主线互为补完 }
 characters: [furina]

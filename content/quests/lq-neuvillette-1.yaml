@@ -1,0 +1,13 @@
+type: story
+title: 往日留痕
+chapter: 潮涌之章 第一幕
+version: "4.1"
+region: fontaine
+order: 110
+anchor: aq-4-1-1
+duration: 约1小时
+note: 建议完成第四章第三幕后游玩
+characters: [neuvillette]
+steps:
+  - { when: before, label: 角色演示, video: v-neuvillette-demo }
+  - { when: play, label: 做任务 }

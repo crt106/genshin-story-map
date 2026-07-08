@@ -1,0 +1,11 @@
+type: story
+title: 守诺者
+chapter: 金狼之章 第二幕
+version: "4.6"
+region: sumeru
+order: 120
+duration: 约1.5小时
+note: 版本中期开放，延续须弥赛诺线
+characters: [cyno]
+steps:
+  - { when: play, label: 做任务 }

@@ -1,0 +1,13 @@
+type: story
+title: 花债血偿
+chapter: 香氛瓶之章 第一幕
+version: "4.8"
+region: fontaine
+order: 110
+duration: 约1小时
+note: 调香师以气味追凶的悬疑短篇
+characters: [emilie]
+steps:
+  - { when: before, label: 角色演示, video: v-emilie-demo }
+  - { when: before, label: 角色PV「证言」, video: v-emilie-pv }
+  - { when: play, label: 做任务 }

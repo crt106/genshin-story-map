@@ -1,0 +1,14 @@
+type: story
+title: 夜色无声
+chapter: 迅捷剑之章 第一幕
+version: "4.7"
+region: fontaine
+order: 110
+anchor: aq-4-7-1
+duration: 约1小时
+note: 需完成第四章第五幕与芙宁娜传说任务，揭开决斗代理人制度的过去
+characters: [clorinde]
+steps:
+  - { when: before, label: 角色演示, video: v-clorinde-demo }
+  - { when: before, label: 角色PV「最终保险」, video: v-clorinde-pv }
+  - { when: play, label: 做任务 }

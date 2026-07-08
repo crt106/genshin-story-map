@@ -1,0 +1,7 @@
+title: 那维莱特与古龙王的权柄
+plantedAt:
+  - { quest: lq-neuvillette-1, desc: 翻涌不歇的古老记忆暗示那维莱特并非常人，与「水」的渊源深不可测 }
+  - { quest: aq-4-1-2, desc: 原始胎海与古代水龙王的传说浮出水面，指向那维莱特的真实身份 }
+revealedAt:
+  - { quest: aq-4-2-1, desc: 那维莱特取回龙王全部权柄，以自身之力赦免枫丹人的原罪 }
+characters: [neuvillette]

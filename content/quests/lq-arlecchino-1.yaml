@@ -1,0 +1,14 @@
+type: story
+title: 炉火熄灭之际
+chapter: 净炼火之章 第一幕
+version: "4.6"
+region: fontaine
+order: 100
+duration: 约2小时
+note: 深入「壁炉之家」与「仆人」的过往，建议先完成林尼传说任务
+characters: [arlecchino, lyney, lynette, freminet]
+steps:
+  - { when: before, label: 角色演示, video: v-arlecchino-demo }
+  - { when: before, label: 角色PV「安然入睡」, video: v-arlecchino-pv }
+  - { when: play, label: 做任务 }
+  - { when: after, label: 动画短片「烬中歌」, video: v-arlecchino-short, spoiler: true }

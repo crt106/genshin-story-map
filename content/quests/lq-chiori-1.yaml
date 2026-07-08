@@ -1,0 +1,13 @@
+type: story
+title: 当他们谈起今夜
+chapter: 丝切铗之章 第一幕
+version: "4.5"
+region: fontaine
+order: 100
+duration: 约1小时
+note: 围绕千织屋与这位「与流行唱反调」的稻妻裁缝
+characters: [chiori]
+steps:
+  - { when: before, label: 角色演示, video: v-chiori-demo }
+  - { when: before, label: 角色PV「绯织一心」, video: v-chiori-pv }
+  - { when: play, label: 做任务 }

@@ -1,0 +1,13 @@
+type: story
+title: 谎言的温度
+chapter: 海精之章 第一幕
+version: "4.7"
+region: fontaine
+order: 120
+anchor: aq-4-7-1
+duration: 约1小时
+characters: [sigewinne]
+steps:
+  - { when: before, label: 角色演示, video: v-sigewinne-demo }
+  - { when: before, label: 角色PV「日常问候」, video: v-sigewinne-pv }
+  - { when: play, label: 做任务 }

@@ -1,0 +1,7 @@
+title: 枫丹沉没的预言
+plantedAt:
+  - { quest: aq-4-0-1, desc: 「枫丹人生而有罪，终将溶于海水」的预言笼罩全境 }
+  - { quest: aq-4-1-2, desc: 原始胎海现身，预言的机制与「溶解」的真相得到确认 }
+revealedAt:
+  - { quest: aq-4-2-1, desc: 预言应验又被化解——芙卡洛斯的五百年布局与那维莱特的赦罪终结了灭国之灾 }
+characters: [furina, neuvillette]

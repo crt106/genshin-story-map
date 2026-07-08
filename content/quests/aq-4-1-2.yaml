@@ -1,0 +1,12 @@
+type: archon
+title: 谕示胎动的终焉之刻
+chapter: 第四章 第四幕
+version: "4.1"
+region: fontaine
+order: 200
+cover: /covers/quests/aq-4-1-2.jpg
+duration: 约2小时
+characters: [neuvillette, furina, navia, charlotte]
+prerequisites: [aq-4-1-1]
+steps:
+  - { when: play, label: 做任务 }

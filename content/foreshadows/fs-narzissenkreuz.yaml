@@ -1,0 +1,6 @@
+title: 水仙十字结社的真相
+plantedAt:
+  - { quest: wq-narzissenkreuz-1, desc: 藻海深处的遗迹与「水仙十字结社」的名字初次浮现 }
+  - { quest: wq-unfinished-comedy-1, desc: 梅洛彼得堡的旧档案牵出结社与雅各布、雷内的往事 }
+revealedAt:
+  - { quest: wq-narzissenkreuz-2, desc: 结社五百年的执念落幕，雷内潜入原始胎海静待重生，留下新的谜团 }

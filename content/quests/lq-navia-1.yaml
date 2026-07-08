@@ -1,0 +1,13 @@
+type: story
+title: 共渡潮落
+chapter: 野蔷薇之章 第一幕
+version: "4.3"
+region: fontaine
+order: 100
+duration: 约2小时
+note: 建议完成第四章第五幕后游玩，讲述娜维娅接掌刺玫会后的故事
+characters: [navia]
+steps:
+  - { when: before, label: 角色演示, video: v-navia-demo }
+  - { when: before, label: 角色PV「特邀嘉宾」, video: v-navia-pv }
+  - { when: play, label: 做任务 }

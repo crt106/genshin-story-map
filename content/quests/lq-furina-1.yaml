@@ -1,0 +1,13 @@
+type: story
+title: 水的女儿
+chapter: 司颂之章 第一幕
+version: "4.2"
+region: fontaine
+order: 200
+anchor: aq-4-2-1
+duration: 约1.5小时
+note: 需完成第四章第五幕后游玩，从芙宁娜视角补完五百年心路
+characters: [furina]
+steps:
+  - { when: before, label: 角色演示, video: v-furina-demo }
+  - { when: play, label: 做任务 }

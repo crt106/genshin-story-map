@@ -1,0 +1,13 @@
+type: story
+title: 于怨嗟之地重生
+chapter: 守狱犬之章 第一幕
+version: "4.1"
+region: fontaine
+order: 120
+anchor: aq-4-1-1
+duration: 约1小时
+note: 建议完成第四章第三幕（梅洛彼得堡篇）后游玩
+characters: [wriothesley, sigewinne]
+steps:
+  - { when: before, label: 角色演示, video: v-wriothesley-demo }
+  - { when: play, label: 做任务 }
