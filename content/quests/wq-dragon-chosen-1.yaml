@@ -5,8 +5,9 @@ version: "5.0"
 region: natlan
 order: 310
 anchor: aq-5-0-1
-duration: 约10小时
-note: 纳塔跨版本核心世界任务系列（森林书级别，六部族与嵴锋龙的羁绊长线，共 16 节，自 5.0 起陆续开放至 5.x）
+duration: 约6小时
+series: dragon-chosen
+note: 纳塔核心世界任务系列开篇（森林书级，收养嵴锋幼龙、结识六部族龙羁绊，5.0 共 11 节）
 characters: [traveler]
 steps:
   - { when: play, label: 做任务 }

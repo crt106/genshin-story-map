@@ -1,0 +1,14 @@
+type: world
+title: 龙选者的旅迹（终章）
+chapter: 纳塔核心世界任务
+version: "5.5"
+region: natlan
+order: 310
+anchor: lq-varesa-1
+duration: 约1小时
+series: dragon-chosen
+prerequisites: [wq-dragon-chosen-2]
+note: 5.5 终章（终有独行之日、「烈度」，有用吗）
+characters: [traveler]
+steps:
+  - { when: play, label: 做任务 }
