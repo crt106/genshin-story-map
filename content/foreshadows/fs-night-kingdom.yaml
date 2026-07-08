@@ -1,0 +1,6 @@
+title: 夜之国的死亡代价
+plantedAt:
+  - { quest: aq-5-0-1, desc: 纳塔人死后灵魂归于夜之国，「死亡」在此地被赋予特殊的代价与规则 }
+revealedAt:
+  - { quest: aq-5-3-1, desc: 玛薇卡与六英雄之战揭示夜之国机制全貌，死者之力成为决战关键 }
+characters: [mavuika]

@@ -1,0 +1,6 @@
+title: 队长的赴死之约
+plantedAt:
+  - { quest: aq-5-0-2, desc: 愚人众第一执行官「队长」卡皮塔诺随大军抵达纳塔，气度沉稳而神秘 }
+revealedAt:
+  - { quest: aq-5-3-1, desc: 卡皮塔诺以自身献祭，替玛薇卡承担赴死之约，助纳塔迎战深渊 }
+characters: [capitano, mavuika]
