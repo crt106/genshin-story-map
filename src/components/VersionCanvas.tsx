@@ -23,7 +23,8 @@ export default function VersionCanvas({ quests }: { quests: CanvasQuestData[] })
   }, []);
 
   const flowNodes = useMemo(
-    () => nodes.map((n) => (n.id === focusId ? { ...n, className: 'focus-pulse' } : n)),
+    // 仅高亮真实任务节点，排除幽灵（seriesLink）节点，避免手工构造 URL 命中幽灵节点
+    () => nodes.map((n) => (n.id === focusId && n.type !== 'seriesLink' ? { ...n, className: 'focus-pulse' } : n)),
     [nodes, focusId]);
 
   const styledEdges = useMemo(() => {
@@ -38,7 +39,8 @@ export default function VersionCanvas({ quests }: { quests: CanvasQuestData[] })
 
   const onInit = useCallback((inst: ReactFlowInstance) => {
     if (!focusId) return;
-    const n = nodes.find((x) => x.id === focusId);
+    // 排除幽灵（seriesLink）节点，防止把 SeriesLinkData 误当 QuestData 灌进详情面板
+    const n = nodes.find((x) => x.id === focusId && x.type !== 'seriesLink');
     if (!n) return;
     inst.setCenter(n.position.x + 180, n.position.y + 60, { zoom: 1, duration: 600 });
     setSelected(n.data as CanvasQuestData);
