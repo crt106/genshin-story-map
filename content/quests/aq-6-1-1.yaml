@@ -1,0 +1,21 @@
+type: archon
+title: 不存在的国土
+chapter: 空月之歌 第三幕
+version: "6.1"
+region: nodkrai
+order: 100
+duration: 约2小时
+cover: /covers/videos/v-6-1-pv.jpg
+characters:
+  - traveler
+  - paimon
+  - nefer
+  - flins
+prerequisites:
+  - aq-6-0-2
+steps:
+  - when: before
+    label: 版本PV
+    video: v-6-1-pv
+  - when: play
+    label: 做任务

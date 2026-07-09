@@ -1,0 +1,22 @@
+type: archon
+title: 散于晨雾的月芒
+chapter: 空月之歌 第六幕
+version: "6.2"
+region: nodkrai
+order: 110
+duration: 约2小时
+cover: /covers/videos/v-6-2-pv.jpg
+characters:
+  - traveler
+  - paimon
+  - durin
+  - varka
+  - jahoda
+prerequisites:
+  - aq-6-2-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-6-2-pv
+  - when: play
+    label: 做任务

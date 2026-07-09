@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import pagefind from 'astro-pagefind';
 
 export default defineConfig({
-  site: 'https://example.pages.dev', // 部署后替换为正式域名
+  site: 'https://crt106.github.io',
+  base: '/genshin-story-map',
   integrations: [react(), pagefind()],
   vite: { plugins: [tailwindcss()] },
 });

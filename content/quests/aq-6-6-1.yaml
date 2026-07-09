@@ -1,0 +1,22 @@
+type: archon
+title: 道成千壑，因果异灭
+chapter: 空月之歌 第十幕
+version: "6.6"
+region: nodkrai
+order: 100
+duration: 约2.5小时
+cover: /covers/videos/v-6-6-pv.jpg
+characters:
+  - traveler
+  - paimon
+  - sandrone
+  - columbina
+  - nicole
+prerequisites:
+  - aq-6-5-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-6-6-pv
+  - when: play
+    label: 做任务

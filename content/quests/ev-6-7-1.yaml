@@ -1,0 +1,20 @@
+type: event
+title: 映夏！归乡？千灵节！
+chapter: 空月之歌夏日版本活动
+version: "6.7"
+region: nodkrai
+order: 100
+duration: 约2小时
+anchor: aq-6-6-1
+characters:
+  - traveler
+  - paimon
+  - sandrone
+prerequisites:
+  - aq-6-6-1
+steps:
+  - when: before
+    label: 版本PV
+    video: v-6-7-pv
+  - when: play
+    label: 做活动
