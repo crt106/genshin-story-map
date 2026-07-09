@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { sitePath } from '@/lib/site-path';
 const entries = [
   ['/timeline', '剧情总览', '全版本编年轴 · 版本PV与角色演示入口'],
   ['/connections', '关联网络', '人物 · 任务 · 伏笔 的关系图谱'],
@@ -22,7 +23,7 @@ const entries = [
     </p>
     <div class="mt-12 grid gap-4 sm:grid-cols-3">
       {entries.map(([href, title, desc]) => (
-        <a href={href} class="glow-hover block">
+        <a href={sitePath(href)} class="glow-hover block">
           <div class="gi-frame p-1.5">
             <span class="corner-b"></span>
             <div class="title-bar px-4 py-3 text-left">

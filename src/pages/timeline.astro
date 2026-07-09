@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import VideoCard from '@/components/VideoCard.astro';
+import { sitePath } from '@/lib/site-path';
 
 const versions = (await getCollection('versions'))
   .sort((a, b) => a.data.releaseDate.valueOf() - b.data.releaseDate.valueOf());
@@ -22,7 +23,7 @@ const withVideos = await Promise.all(versions.map(async (v) => ({
         <section class="relative mb-14">
           <span class="gi-axis-node top-[14px] -left-[53px]" aria-hidden="true"></span>
           <span class="gi-axis-stub top-[19.5px] -left-[46px] w-11" aria-hidden="true"></span>
-          <a href={`/versions/${v.id}`} class="title-bar glow-hover inline-flex items-baseline gap-3 px-5 py-2.5">
+          <a href={sitePath(`/versions/${v.id}`)} class="title-bar glow-hover inline-flex items-baseline gap-3 px-5 py-2.5">
             <span class="text-lg font-semibold tracking-wide">{v.id} {v.data.name}</span>
             <span class="relative z-10 text-xs text-[#9a8a64]">{v.data.chapter} · {v.data.releaseDate.toISOString().slice(0, 10)}</span>
           </a>

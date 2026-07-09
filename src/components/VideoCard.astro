@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '@/lib/site-path';
 interface Props { bv: string; title?: string; cover?: string; label: string; spoiler?: boolean }
 const { bv, title, cover, label, spoiler = false } = Astro.props;
 ---
@@ -8,7 +9,7 @@ const { bv, title, cover, label, spoiler = false } = Astro.props;
     <div class="gi-frame p-1.5">
       <span class="corner-b"></span>
       {cover
-        ? <img src={cover} alt={title ?? label} class="gi-media h-[135px] w-full object-cover" loading="lazy" />
+        ? <img src={sitePath(cover)} alt={title ?? label} class="gi-media h-[135px] w-full object-cover" loading="lazy" />
         : <div class="gi-media gi-placeholder flex h-[135px] w-full items-center justify-center text-3xl">▶</div>}
     </div>
     <div class="title-bar mx-1.5 flex items-center gap-1.5 px-2.5 py-1.5 text-xs">

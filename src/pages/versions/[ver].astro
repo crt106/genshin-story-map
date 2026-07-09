@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import VersionCanvas from '@/components/VersionCanvas';
 import { buildCanvasData } from '@/lib/build-canvas-data';
+import { sitePath } from '@/lib/site-path';
 
 export async function getStaticPaths() {
   const versions = await getCollection('versions');
@@ -18,12 +19,12 @@ const prev = allVersions[idx - 1]; const next = allVersions[idx + 1];
 <BaseLayout title={`${version.id} ${version.data.name}`}>
   <div class="relative">
     <div class="pointer-events-none absolute inset-x-0 top-3 z-20 flex items-start justify-center gap-8">
-      {prev && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={`/versions/${prev.id}`} title={`${prev.id} ${prev.data.name}`}>❮</a>}
+      {prev && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={sitePath(`/versions/${prev.id}`)} title={`${prev.id} ${prev.data.name}`}>❮</a>}
       <div class="gi-tab pointer-events-auto min-w-64">
         <div class="text-base font-semibold tracking-widest">{version.id} {version.data.name}</div>
         <div class="mt-0.5 text-xs text-[#9a8a64]">{version.data.chapter}</div>
       </div>
-      {next && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={`/versions/${next.id}`} title={`${next.id} ${next.data.name}`}>❯</a>}
+      {next && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={sitePath(`/versions/${next.id}`)} title={`${next.id} ${next.data.name}`}>❯</a>}
     </div>
     <VersionCanvas client:only="react" quests={quests} />
     <div class="sr-only">

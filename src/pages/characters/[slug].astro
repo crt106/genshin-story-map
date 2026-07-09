@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import VideoCard from '@/components/VideoCard.astro';
+import { sitePath } from '@/lib/site-path';
 
 export async function getStaticPaths() {
   return (await getCollection('characters')).map((c) => ({ params: { slug: c.id }, props: { character: c } }));
@@ -27,7 +28,7 @@ const videos = await Promise.all(videoRefs.map(async (r) => (await getEntry(r))!
 <BaseLayout title={character.data.name}>
   <div class="mx-auto max-w-4xl px-6 py-10">
     <div class="flex items-center gap-4">
-      {character.data.avatar && <img src={character.data.avatar} alt={character.data.name} class="h-16 w-16 rounded-full" />}
+      {character.data.avatar && <img src={sitePath(character.data.avatar)} alt={character.data.name} class="h-16 w-16 rounded-full" />}
       <div>
         <h1 class="text-3xl font-semibold text-gold">{character.data.name}</h1>
         {character.data.bio && <p class="mt-1 text-white/80">{character.data.bio}</p>}
@@ -37,7 +38,7 @@ const videos = await Promise.all(videoRefs.map(async (r) => (await getEntry(r))!
     <h2 class="mt-10 mb-3 text-lg text-white/70">出场任务（按剧情时间序）</h2>
     <div class="space-y-2">
       {quests.map((q) => (
-        <a href={`/versions/${q.data.version.id}#${q.id}`} class="title-bar glow-hover block rounded px-4 py-2">
+        <a href={sitePath(`/versions/${q.data.version.id}#${q.id}`)} class="title-bar glow-hover block rounded px-4 py-2">
           <span class="font-semibold">{q.data.title}</span>
           <span class="ml-2 text-xs text-[#8a7a55]">{q.data.chapter} · {q.data.version.id}</span>
         </a>
@@ -48,7 +49,7 @@ const videos = await Promise.all(videoRefs.map(async (r) => (await getEntry(r))!
       <h2 class="mt-10 mb-3 text-lg text-white/70">相关伏笔</h2>
       <div class="space-y-2">
         {foreshadows.map((f) => (
-          <a href="/connections" class="title-bar glow-hover block rounded px-4 py-2 font-semibold">{f.data.title}</a>
+          <a href={sitePath('/connections')} class="title-bar glow-hover block rounded px-4 py-2 font-semibold">{f.data.title}</a>
         ))}
       </div>
     </>}

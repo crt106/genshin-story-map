@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom';
 import type { CanvasQuestData, StepView } from '@/lib/canvas-types';
 import { Spoilered } from '@/components/spoiler';
+import { sitePath } from '@/lib/site-path';
 
 const WHEN_LABEL = { before: '先看', play: '游玩', after: '通关后看' } as const;
 
@@ -19,7 +20,7 @@ function StepCard({ step }: { step: StepView }) {
           {inner}
         </a>
       ) : step.image ? (
-        <div>{inner}<img src={step.image} alt={step.label} className="gi-media mt-1.5 w-full" /></div>
+        <div>{inner}<img src={sitePath(step.image)} alt={step.label} className="gi-media mt-1.5 w-full" /></div>
       ) : inner}
     </Spoilered>
   );
@@ -47,9 +48,9 @@ export function QuestPanel({ quest, onClose }: { quest: CanvasQuestData | null; 
           <h3 className="gi-section-title mb-3">登场人物</h3>
           <div className="flex flex-wrap gap-2">
             {quest.characters.map((c) => (
-              <a key={c.id} href={`/characters/${c.id}`}
+              <a key={c.id} href={sitePath(`/characters/${c.id}`)}
                  className="title-bar glow-hover flex items-center gap-1.5 !rounded-full px-3.5 py-1 text-sm">
-                {c.avatar && <img src={c.avatar} alt="" className="h-5 w-5 rounded-full" />}{c.name}
+                {c.avatar && <img src={sitePath(c.avatar)} alt="" className="h-5 w-5 rounded-full" />}{c.name}
               </a>
             ))}
           </div>
@@ -77,7 +78,7 @@ export function QuestPanel({ quest, onClose }: { quest: CanvasQuestData | null; 
                 </p>
                 <p className="mt-1.5 leading-relaxed text-white/80">{f.desc}</p>
                 {f.otherQuests.map((oq) => (
-                  <a key={oq.id} href={`/versions/${oq.version}#${oq.id}`}
+                  <a key={oq.id} href={sitePath(`/versions/${oq.version}#${oq.id}`)}
                      className="mt-1.5 block text-xs text-[#9fb4ff] transition hover:text-gold">
                     ◆ {oq.title}（{oq.version}）
                   </a>

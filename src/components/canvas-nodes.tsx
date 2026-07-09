@@ -1,6 +1,7 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react';
 import type { CanvasQuestData } from '@/lib/canvas-types';
 import type { SeriesLinkData } from '@/lib/canvas-layout';
+import { sitePath } from '@/lib/site-path';
 
 export function ArchonQuestNode({ data }: { data: CanvasQuestData }) {
   return (
@@ -8,7 +9,7 @@ export function ArchonQuestNode({ data }: { data: CanvasQuestData }) {
       <div className="gi-frame p-1.5">
         <span className="corner-b" />
         {data.cover ? (
-          <img src={data.cover} alt={data.title} className="gi-media h-[250px] w-full object-cover" />
+          <img src={sitePath(data.cover)} alt={data.title} className="gi-media h-[250px] w-full object-cover" />
         ) : (
           <div data-testid="cover-placeholder"
             className="gi-media gi-placeholder flex h-[250px] w-full items-center justify-center text-6xl">
@@ -32,7 +33,7 @@ export function BranchQuestNode({ data }: { data: CanvasQuestData }) {
     <div className="glow-hover w-[360px] cursor-pointer pb-2">
       <div className={`title-bar flex items-center gap-2.5 py-2.5 pr-3.5 ${showAvatar ? 'pl-[64px]' : 'pl-3.5'} ${data.type === 'world' ? 'border-l-[#7aa0d9]' : ''}`}>
         {showAvatar && (
-          <img src={data.avatar} alt="" data-testid="side-avatar"
+          <img src={sitePath(data.avatar)} alt="" data-testid="side-avatar"
             className="absolute bottom-0 left-2 z-10 h-[54px] w-[54px] object-contain object-bottom drop-shadow-[0_2px_4px_rgba(10,12,40,.55)]" />
         )}
         <span className="font-semibold tracking-wide">{data.title}</span>
@@ -48,7 +49,7 @@ export function BranchQuestNode({ data }: { data: CanvasQuestData }) {
 export function SeriesLinkNode({ data }: { data: SeriesLinkData }) {
   return (
     <a
-      href={`/versions/${data.targetVersion}?focus=${data.targetQuestId}`}
+      href={sitePath(`/versions/${data.targetVersion}?focus=${data.targetQuestId}`)}
       className="glow-hover block w-[260px] cursor-pointer rounded-full border border-dashed border-[#7aa0d9]/70 bg-[#101622]/85 px-4 py-2 text-center text-xs tracking-wide text-[#a9c3ea]"
     >
       {data.label}
