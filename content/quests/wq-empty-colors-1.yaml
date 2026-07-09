@@ -1,0 +1,15 @@
+type: world
+title: 空寂的色彩
+chapter: 诺德卡莱探索世界任务
+version: "6.0"
+region: nodkrai
+order: 230
+anchor: aq-6-0-2
+duration: 约2小时
+note: AGD 章节含「旧世界的蓝调」「赤色涤净」「空域之外的色彩」，作为独立探索链入库
+characters: [traveler]
+prerequisites:
+  - aq-6-0-2
+steps:
+  - { when: before, label: 版本PV, video: v-6-0-pv }
+  - { when: play, label: 做任务 }

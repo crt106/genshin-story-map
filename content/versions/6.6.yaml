@@ -4,4 +4,6 @@ region: nodkrai
 releaseDate: 2026-05-20
 pv:
   - v-6-6-pv
-characterDemos: []
+characterDemos:
+  - v-nicole-pv
+  - v-lohen-demo

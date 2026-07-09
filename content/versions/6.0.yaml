@@ -4,4 +4,6 @@ region: nodkrai
 releaseDate: 2025-09-10
 pv:
   - v-6-0-pv
-characterDemos: []
+characterDemos:
+  - v-lauma-demo
+  - v-flins-demo

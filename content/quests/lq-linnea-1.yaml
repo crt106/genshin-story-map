@@ -1,0 +1,15 @@
+type: story
+title: 飞向归羽声
+chapter: 启喻鸟之章 第一幕
+version: "6.5"
+region: nodkrai
+order: 210
+anchor: aq-6-5-1
+duration: 约1小时
+note: 莉奈娅传说任务，需要完成空月之歌第四幕
+characters: [linnea]
+prerequisites:
+  - aq-6-5-1
+steps:
+  - { when: before, label: 角色预告「精准答疑，倾心追奇！」, video: v-linnea-demo }
+  - { when: play, label: 做任务 }

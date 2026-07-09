@@ -1,0 +1,15 @@
+type: story
+title: 天狼之章
+chapter: 法尔伽传说任务
+version: "6.4"
+region: mondstadt
+order: 210
+anchor: aq-6-4-1
+duration: 约1小时
+note: 法尔伽归来主题角色任务，幕名待以正式文本复核
+characters: [varka]
+prerequisites:
+  - aq-6-4-1
+steps:
+  - { when: before, label: 角色预告「骑士精神」, video: v-varka-demo }
+  - { when: play, label: 做任务 }

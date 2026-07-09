@@ -4,4 +4,5 @@ region: nodkrai
 releaseDate: 2026-04-08
 pv:
   - v-6-5-pv
-characterDemos: []
+characterDemos:
+  - v-linnea-demo

@@ -1,0 +1,15 @@
+type: story
+title: 奔霄颂玉轮
+chapter: 哥伦比娅角色剧情
+version: "6.3"
+region: nodkrai
+order: 210
+anchor: aq-6-3-1
+duration: 约1.5小时
+note: 海灯节后转常驻的角色剧情线，归类后续可再复核
+characters: [columbina]
+prerequisites:
+  - aq-6-3-1
+steps:
+  - { when: before, label: 角色PV「存于何处」, video: v-columbina-pv, spoiler: true }
+  - { when: play, label: 做任务 }

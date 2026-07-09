@@ -1,0 +1,15 @@
+type: story
+title: 骑士之铭
+chapter: 狡兔之章 第一幕
+version: "6.6"
+region: mondstadt
+order: 210
+anchor: aq-6-6-1
+duration: 约1小时
+note: 洛恩角色任务，承接西风骑士团与空月之歌收束后的后续线
+characters: [lohen]
+prerequisites:
+  - aq-6-6-1
+steps:
+  - { when: before, label: 角色预告「杰作」, video: v-lohen-demo }
+  - { when: play, label: 做任务 }

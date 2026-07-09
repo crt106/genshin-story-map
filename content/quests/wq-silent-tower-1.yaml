@@ -1,0 +1,15 @@
+type: world
+title: 寂静之塔下的风向
+chapter: 风息山探索后续
+version: "6.5"
+region: mondstadt
+order: 240
+anchor: wq-long-days-mountain-1
+duration: 约1小时
+note: 6.5 新区域探索后续，归入重要世界任务
+characters: [traveler]
+prerequisites:
+  - wq-long-days-mountain-1
+steps:
+  - { when: before, label: 版本PV, video: v-6-5-pv }
+  - { when: play, label: 做任务 }

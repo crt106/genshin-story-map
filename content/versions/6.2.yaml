@@ -4,4 +4,5 @@ region: nodkrai
 releaseDate: 2025-12-03
 pv:
   - v-6-2-pv
-characterDemos: []
+characterDemos:
+  - v-durin-demo

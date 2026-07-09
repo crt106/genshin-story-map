@@ -1,0 +1,16 @@
+type: world
+title: 月之东，日之西 后续
+chapter: 诺德卡莱探索世界任务
+version: "6.3"
+region: nodkrai
+order: 240
+anchor: wq-nightingale-1
+duration: 约2小时
+series: moon-east-west
+note: 收录 AGD 中同线后续探索节点，如「物归原主」「寒鸦的系谱」等
+characters: [traveler]
+prerequisites:
+  - wq-nodkrai-east-west-1
+steps:
+  - { when: before, label: 版本PV, video: v-6-3-pv }
+  - { when: play, label: 做任务 }

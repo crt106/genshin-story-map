@@ -5,7 +5,9 @@ version: "6.0"
 region: nodkrai
 order: 210
 anchor: aq-6-0-2
-duration: 约2小时
+duration: 约3小时
+series: moon-east-west
+note: 6.0 诺德卡莱开图探索线，按“引导探索地图”的标准列为重要世界任务
 characters:
   - traveler
 steps:
@@ -14,4 +16,5 @@ steps:
     video: v-6-0-pv
   - when: play
     label: 做任务
-prerequisites: []
+prerequisites:
+  - aq-6-0-2

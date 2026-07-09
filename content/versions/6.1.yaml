@@ -4,4 +4,5 @@ region: nodkrai
 releaseDate: 2025-10-22
 pv:
   - v-6-1-pv
-characterDemos: []
+characterDemos:
+  - v-nefer-demo

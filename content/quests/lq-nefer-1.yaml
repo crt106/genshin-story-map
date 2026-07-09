@@ -1,0 +1,15 @@
+type: story
+title: 猎月人雷利尔线
+chapter: 奈芙尔角色任务
+version: "6.1"
+region: nodkrai
+order: 210
+anchor: aq-6-1-2
+duration: 约1小时
+note: 奈芙尔相关独立角色剧情，章名待以正式文本复核
+characters: [nefer]
+prerequisites:
+  - aq-6-1-2
+steps:
+  - { when: before, label: 角色预告「游蛇衔影」, video: v-nefer-demo }
+  - { when: play, label: 做任务 }

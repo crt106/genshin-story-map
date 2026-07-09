@@ -4,4 +4,5 @@ region: nodkrai
 releaseDate: 2026-07-01
 pv:
   - v-6-7-pv
-characterDemos: []
+characterDemos:
+  - v-sandrone-demo

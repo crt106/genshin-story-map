@@ -4,4 +4,6 @@ region: nodkrai
 releaseDate: 2026-01-14
 pv:
   - v-6-3-pv
-characterDemos: []
+characterDemos:
+  - v-columbina-pv
+  - v-zibai-demo
