@@ -1,0 +1,46 @@
+---
+const configuredProvider = (import.meta.env.PUBLIC_ANALYTICS_PROVIDER ?? '').toLowerCase();
+const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL;
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiHostUrl = import.meta.env.PUBLIC_UMAMI_HOST_URL;
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const cloudflareToken = import.meta.env.PUBLIC_CLOUDFLARE_TOKEN;
+const analyticsDomains = import.meta.env.PUBLIC_ANALYTICS_DOMAINS ?? 'crt106.github.io';
+const enableInDev = import.meta.env.PUBLIC_ANALYTICS_ENABLE_DEV === 'true';
+const enabled = import.meta.env.PROD || enableInDev;
+
+const provider = configuredProvider
+  || (umamiScriptUrl && umamiWebsiteId ? 'umami' : '')
+  || (gaMeasurementId ? 'ga4' : '')
+  || (cloudflareToken ? 'cloudflare' : '');
+
+const cloudflareBeacon = cloudflareToken ? JSON.stringify({ token: cloudflareToken }) : undefined;
+---
+{enabled && provider === 'umami' && umamiScriptUrl && umamiWebsiteId && (
+  <script
+    defer
+    src={umamiScriptUrl}
+    data-website-id={umamiWebsiteId}
+    data-host-url={umamiHostUrl || undefined}
+    data-domains={analyticsDomains}
+    data-do-not-track="true"
+  ></script>
+)}
+{enabled && provider === 'ga4' && gaMeasurementId && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+    <script is:inline define:vars={{ gaMeasurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', gaMeasurementId);
+    </script>
+  </>
+)}
+{enabled && provider === 'cloudflare' && cloudflareBeacon && (
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={cloudflareBeacon}
+  ></script>
+)}
