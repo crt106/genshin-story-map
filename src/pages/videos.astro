@@ -10,12 +10,13 @@ const videos = await getCollection('videos');
 ---
 <BaseLayout title="PV库">
   <div class="mx-auto max-w-5xl px-6 py-10">
-    <h1 class="text-3xl font-semibold text-gold">PV 库</h1>
+    <h1 class="gi-page-title text-3xl">PV 库</h1>
+    <p class="gi-page-sub">官方视频归档 · 点击封面跳转 B 站观看</p>
     {groups.map(([type, label]) => {
       const list = videos.filter((v) => v.data.type === type);
       return list.length > 0 && (
         <section class="mt-8">
-          <h2 class="mb-3 text-lg text-white/70">{label}</h2>
+          <h2 class="gi-h2 mb-3">{label}</h2>
           <div class="flex flex-wrap gap-3">
             {list.map((v) => <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover} label={label} spoiler={v.data.spoiler} />)}
           </div>

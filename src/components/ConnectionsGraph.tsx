@@ -51,6 +51,7 @@ export default function ConnectionsGraph({ elements }: { elements: ElementDefini
       { selector: 'edge.hover', style: { 'line-color': 'rgba(226,181,99,.85)', width: 2 } },
     ] as Stylesheet[];
 
+    const mobile = window.innerWidth < 768;
     const cy = cytoscape({
       container: ref.current,
       elements,
@@ -58,14 +59,20 @@ export default function ConnectionsGraph({ elements }: { elements: ElementDefini
       layout: {
         name: 'cose',
         animate: false,
-        padding: 80,
-        nodeRepulsion: () => 400000,
-        idealEdgeLength: () => 140,
-        componentSpacing: 150,
-        nodeOverlap: 30,
+        padding: mobile ? 28 : 80,
+        // 窄屏下先在横向画布里布局再整体缩放适配，避免孤立节点被压成竖长条
+        ...(mobile ? { boundingBox: { x1: 0, y1: 0, w: 1600, h: 1000 } } : {}),
+        nodeRepulsion: () => (mobile ? 90000 : 400000),
+        idealEdgeLength: () => (mobile ? 110 : 140),
+        componentSpacing: mobile ? 110 : 150,
+        nodeOverlap: mobile ? 14 : 30,
       } as cytoscape.LayoutOptions,
       wheelSensitivity: 0.3,
+      minZoom: 0.15,
+      maxZoom: 2.5,
     });
+    // 布局结束后按当前视口重新适配，避免窄屏被压成细长条
+    cy.one('layoutstop', () => cy.fit(undefined, mobile ? 20 : 60));
     cy.on('tap', 'node', (e) => { window.location.href = e.target.data('href'); });
     cy.on('mouseover', 'node', (e) => {
       e.target.addClass('hover');
@@ -79,5 +86,5 @@ export default function ConnectionsGraph({ elements }: { elements: ElementDefini
     });
     return () => cy.destroy();
   }, [elements]);
-  return <div ref={ref} className="h-[calc(100vh-170px)] w-full" />;
+  return <div ref={ref} className="h-[68dvh] w-full md:h-[calc(100vh-170px)]" />;
 }

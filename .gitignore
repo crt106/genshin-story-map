@@ -8,3 +8,6 @@ animegamedata*/
 # 任务草稿不入库
 content/quests/_drafts/
 *.stackdump
+
+# 本地验证截图
+.claude-screens/

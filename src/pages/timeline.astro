@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import VideoCard from '@/components/VideoCard.astro';
+import ElementIcon from '@/components/ElementIcon.astro';
 import { sitePath } from '@/lib/site-path';
 
 const versions = (await getCollection('versions'))
@@ -13,13 +14,13 @@ const withVideos = await Promise.all(versions.map(async (v) => ({
   demos: await Promise.all(v.data.characterDemos.map(async (r) => (await getEntry(r))!)),
 })));
 
-const nationMeta: Record<string, { label: string; icon: string }> = {
-  '1': { label: '蒙德 / 璃月', icon: '风岩' },
-  '2': { label: '稻妻', icon: '雷' },
-  '3': { label: '须弥', icon: '草' },
-  '4': { label: '枫丹', icon: '水' },
-  '5': { label: '纳塔', icon: '火' },
-  '6': { label: '挪德卡莱', icon: '月' },
+const nationMeta: Record<string, { label: string; icons: string[] }> = {
+  '1': { label: '蒙德 / 璃月', icons: ['anemo', 'geo'] },
+  '2': { label: '稻妻', icons: ['electro'] },
+  '3': { label: '须弥', icons: ['dendro'] },
+  '4': { label: '枫丹', icons: ['hydro'] },
+  '5': { label: '纳塔', icons: ['pyro'] },
+  '6': { label: '挪德卡莱', icons: ['moon'] },
 };
 
 const groupMap = new Map<string, typeof withVideos>();
@@ -30,17 +31,21 @@ for (const item of withVideos) {
 const timelineGroups = [...groupMap.entries()].map(([major, items]) => ({
   major,
   items,
-  meta: nationMeta[major] ?? { label: `${major}.x`, icon: major },
+  meta: nationMeta[major] ?? { label: `${major}.x`, icons: [] },
 }));
 ---
 <BaseLayout title="剧情总览">
   <div class="mx-auto max-w-5xl px-8 py-12 xl:max-w-6xl 2xl:max-w-[90rem]">
-    <h1 class="text-3xl font-semibold tracking-widest text-gold">剧情总览</h1>
-    <p class="gi-subtitle mt-1.5 text-sm opacity-80">按版本上线顺序排列 · 点击版本进入游玩顺序画布</p>
+    <h1 class="gi-page-title text-3xl">剧情总览</h1>
+    <p class="gi-page-sub">按版本上线顺序排列 · 点击版本进入游玩顺序画布</p>
     <div class="mt-7 flex gap-2 overflow-x-auto pb-2 xl:hidden" aria-label="大版本快速定位">
       {timelineGroups.map(({ major, meta }) => (
         <a href={`#timeline-major-${major}`} data-timeline-major-link={major} class="timeline-index-link timeline-index-link-compact">
-          <span class="timeline-index-emblem" aria-hidden="true">{meta.icon}</span>
+          <span class="timeline-index-emblem" aria-hidden="true">
+            {meta.icons.length
+              ? meta.icons.map((kind) => <ElementIcon kind={kind} class={meta.icons.length > 1 ? 'h-4 w-4' : 'h-5 w-5'} />)
+              : major}
+          </span>
           <span class="timeline-index-copy">
             <span class="timeline-index-major">{major}.x</span>
             <span class="timeline-index-region">{meta.label}</span>
@@ -53,20 +58,24 @@ const timelineGroups = [...groupMap.entries()].map(([major, items]) => ({
         <span class="gi-axis" aria-hidden="true"></span>
         {timelineGroups.map(({ major, meta, items }) => (
           <section id={`timeline-major-${major}`} data-timeline-major={major} class="timeline-major scroll-mt-28">
-            <div class="timeline-major-heading">
-              <span class="timeline-major-emblem" aria-hidden="true">{meta.icon}</span>
+            <div class="timeline-major-heading gi-reveal">
+              <span class="timeline-major-emblem" aria-hidden="true">
+                {meta.icons.length
+                  ? meta.icons.map((kind) => <ElementIcon kind={kind} class={meta.icons.length > 1 ? 'h-[18px] w-[18px]' : 'h-6 w-6'} />)
+                  : major}
+              </span>
               <div>
                 <h2>{major}.x {meta.label}</h2>
                 <p>{items[0].v.data.releaseDate.toISOString().slice(0, 10)} 起 · {items.length} 个版本</p>
               </div>
             </div>
-            {items.map(({ v, pv, demos }) => (
-              <section class="relative mb-14">
+            {items.map(({ v, pv, demos }, idx) => (
+              <section class="gi-reveal relative mb-14" style={`--reveal-delay: ${Math.min(idx, 3) * 70}ms`}>
                 <span class="gi-axis-node top-[14px] -left-[53px]" aria-hidden="true"></span>
                 <span class="gi-axis-stub top-[19.5px] -left-[46px] w-11" aria-hidden="true"></span>
                 <a href={sitePath(`/versions/${v.id}`)} class="title-bar glow-hover inline-flex max-w-full flex-wrap items-baseline gap-x-3 gap-y-1 px-5 py-2.5">
                   <span class="text-lg font-semibold tracking-wide">{v.id} {v.data.name}</span>
-                  <span class="relative z-10 text-xs text-[#9a8a64]">{v.data.chapter} · {v.data.releaseDate.toISOString().slice(0, 10)}</span>
+                  <span class="relative z-10 text-xs text-ink-soft">{v.data.chapter} · {v.data.releaseDate.toISOString().slice(0, 10)}</span>
                 </a>
                 {(pv.length > 0 || demos.length > 0) && (
                   <div class="gi-scroll mt-4 flex gap-4 overflow-x-auto pb-2">
@@ -83,7 +92,11 @@ const timelineGroups = [...groupMap.entries()].map(([major, items]) => ({
         <nav id="timeline-major-index" class="timeline-index-panel">
           {timelineGroups.map(({ major, meta }) => (
             <a href={`#timeline-major-${major}`} data-timeline-major-link={major} class="timeline-index-link">
-              <span class="timeline-index-emblem" aria-hidden="true">{meta.icon}</span>
+              <span class="timeline-index-emblem" aria-hidden="true">
+                {meta.icons.length
+                  ? meta.icons.map((kind) => <ElementIcon kind={kind} class={meta.icons.length > 1 ? 'h-4 w-4' : 'h-5 w-5'} />)
+                  : major}
+              </span>
               <span class="timeline-index-copy">
                 <span class="timeline-index-major">{major}.x</span>
                 <span class="timeline-index-region">{meta.label}</span>
@@ -95,12 +108,13 @@ const timelineGroups = [...groupMap.entries()].map(([major, items]) => ({
     </div>
   </div>
   <script is:inline>
+    /* 脚本只执行一次；View Transitions 换页后由 astro:page-load 重新收集元素 */
     (function () {
-      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-timeline-major]'));
-      var links = Array.prototype.slice.call(document.querySelectorAll('[data-timeline-major-link]'));
-      if (!groups.length || !links.length) return;
-
+      var groups = [];
+      var links = [];
       var activeMajor = '';
+      var ticking = false;
+
       function setActive(major) {
         if (!major || major === activeMajor) return;
         activeMajor = major;
@@ -116,6 +130,7 @@ const timelineGroups = [...groupMap.entries()].map(([major, items]) => ({
       }
 
       function updateActiveMajor() {
+        if (!groups.length) return;
         var marker = Math.min(window.innerHeight * 0.36, 260);
         var current = groups[0].getAttribute('data-timeline-major');
         for (var i = 0; i < groups.length; i += 1) {
@@ -128,9 +143,8 @@ const timelineGroups = [...groupMap.entries()].map(([major, items]) => ({
         setActive(current);
       }
 
-      var ticking = false;
       function requestUpdate() {
-        if (ticking) return;
+        if (!groups.length || ticking) return;
         ticking = true;
         window.requestAnimationFrame(function () {
           ticking = false;
@@ -138,15 +152,21 @@ const timelineGroups = [...groupMap.entries()].map(([major, items]) => ({
         });
       }
 
-      links.forEach(function (link) {
-        link.addEventListener('click', function () {
-          setActive(link.getAttribute('data-timeline-major-link'));
-        });
+      function collect() {
+        groups = Array.prototype.slice.call(document.querySelectorAll('[data-timeline-major]'));
+        links = Array.prototype.slice.call(document.querySelectorAll('[data-timeline-major-link]'));
+        activeMajor = '';
+        updateActiveMajor();
+      }
+
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('[data-timeline-major-link]') : null;
+        if (link) setActive(link.getAttribute('data-timeline-major-link'));
       });
       window.addEventListener('scroll', requestUpdate, { passive: true });
       window.addEventListener('resize', requestUpdate);
-      window.addEventListener('load', updateActiveMajor);
-      updateActiveMajor();
+      document.addEventListener('astro:page-load', collect);
+      collect();
     })();
   </script>
 </BaseLayout>

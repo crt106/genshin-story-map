@@ -1,0 +1,20 @@
+---
+/* 元素图标：引用 public/icons/elements.svg 中的官方元素图形（社区矢量化），
+   以 stroke 线稿方式渲染，颜色继承 currentColor。
+   moon（挪德卡莱）为自绘补充——官方尚无对应元素图标。 */
+import { sitePath } from '@/lib/site-path';
+interface Props { kind: string; class?: string }
+const { kind, class: className } = Astro.props;
+---
+<svg
+  viewBox="0 0 1600 1600"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="68"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  <use href={`${sitePath('/icons/elements.svg')}#${kind}`} />
+</svg>
