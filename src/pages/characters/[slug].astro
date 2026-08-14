@@ -28,34 +28,35 @@ const videos = await Promise.all(videoRefs.map(async (r) => (await getEntry(r))!
 <BaseLayout title={character.data.name}>
   <div class="mx-auto max-w-4xl px-6 py-10">
     <div class="flex items-center gap-4">
-      {character.data.avatar && <img src={sitePath(character.data.avatar)} alt={character.data.name} class="h-16 w-16 rounded-full" />}
+      {character.data.avatar && <img src={sitePath(character.data.avatar)} alt={character.data.name} class="h-16 w-16 rounded-full border border-gold/40 shadow-[0_0_18px_rgba(226,181,99,0.3)]" />}
       <div>
-        <h1 class="text-3xl font-semibold text-gold">{character.data.name}</h1>
-        {character.data.bio && <p class="mt-1 text-white/80">{character.data.bio}</p>}
+        <h1 class="gi-page-title text-3xl">{character.data.name}</h1>
+        {character.data.bio && <p class="gi-page-sub">{character.data.bio}</p>}
       </div>
     </div>
 
-    <h2 class="mt-10 mb-3 text-lg text-white/70">出场任务（按剧情时间序）</h2>
-    <div class="space-y-2">
+    <h2 class="gi-h2 mt-10 mb-3">出场任务（按剧情时间序）</h2>
+    <div class="space-y-2.5">
       {quests.map((q) => (
-        <a href={sitePath(`/versions/${q.data.version.id}#${q.id}`)} class="title-bar glow-hover block rounded px-4 py-2">
+        <a href={sitePath(`/versions/${q.data.version.id}#${q.id}`)}
+           class="title-bar glow-hover flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded px-4 py-2.5">
           <span class="font-semibold">{q.data.title}</span>
-          <span class="ml-2 text-xs text-[#8a7a55]">{q.data.chapter} · {q.data.version.id}</span>
+          <span class="text-xs text-[#8a7a55]">{q.data.chapter} · {q.data.version.id}</span>
         </a>
       ))}
     </div>
 
     {foreshadows.length > 0 && <>
-      <h2 class="mt-10 mb-3 text-lg text-white/70">相关伏笔</h2>
-      <div class="space-y-2">
+      <h2 class="gi-h2 mt-10 mb-3">相关伏笔</h2>
+      <div class="space-y-2.5">
         {foreshadows.map((f) => (
-          <a href={sitePath('/connections')} class="title-bar glow-hover block rounded px-4 py-2 font-semibold">{f.data.title}</a>
+          <a href={sitePath('/connections')} class="title-bar glow-hover block rounded px-4 py-2.5 font-semibold">{f.data.title}</a>
         ))}
       </div>
     </>}
 
     {videos.length > 0 && <>
-      <h2 class="mt-10 mb-3 text-lg text-white/70">相关视频</h2>
+      <h2 class="gi-h2 mt-10 mb-3">相关视频</h2>
       <div class="flex flex-wrap gap-3">
         {videos.map((v) => <VideoCard bv={v.data.bv} title={v.data.title} cover={v.data.cover}
           label={{ versionPV: '版本PV', charDemo: '角色演示', storyPV: '剧情PV', ep: 'EP', short: '短片', fanwork: '二创' }[v.data.type]} spoiler={v.data.spoiler} />)}

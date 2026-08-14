@@ -27,6 +27,7 @@ describe('QuestPanel', () => {
 
   it('渲染标题、人物链接与 B 站视频链接', () => {
     render(<SpoilerProvider><QuestPanel quest={quest} onClose={() => {}} /></SpoilerProvider>);
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
     expect(screen.getByRole('heading', { name: '炽烈的还魂之诗' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /玛薇卡/ })).toHaveAttribute('href', '/characters/mavuika');
     const v = screen.getByRole('link', { name: /版本PV/ });
@@ -38,7 +39,7 @@ describe('QuestPanel', () => {
     render(<SpoilerProvider><QuestPanel quest={quest} onClose={() => {}} /></SpoilerProvider>);
     expect(screen.getByText('坎瑞亚大灾变的真相')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /虚空鼓动，劫火高扬/ }))
-      .toHaveAttribute('href', '/versions/4.2#aq-4-2-1');
+      .toHaveAttribute('href', '/versions/4.2?focus=aq-4-2-1');
   });
 
   it('点击关闭按钮触发 onClose', () => {
@@ -46,5 +47,16 @@ describe('QuestPanel', () => {
     render(<SpoilerProvider><QuestPanel quest={quest} onClose={onClose} /></SpoilerProvider>);
     fireEvent.click(screen.getByRole('button', { name: '关闭' }));
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it('按 Escape 或点击遮罩可关闭', () => {
+    const onClose = vi.fn();
+    const { container } = render(<SpoilerProvider><QuestPanel quest={quest} onClose={onClose} /></SpoilerProvider>);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+    const backdrop = document.querySelector('.quest-panel-backdrop')!;
+    fireEvent.mouseDown(backdrop);
+    expect(onClose).toHaveBeenCalledTimes(2);
+    expect(container).toBeEmptyDOMElement();
   });
 });

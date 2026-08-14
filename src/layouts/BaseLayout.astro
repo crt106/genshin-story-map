@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import { sitePath } from '@/lib/site-path';
 import Analytics from '@/components/Analytics.astro';
 interface Props { title: string }
@@ -8,6 +9,11 @@ const nav = [
   ['/', '首页'], ['/timeline', '剧情总览'], ['/connections', '关联网络'],
   ['/videos', 'PV库'], ['/fanworks', '二创精选'], ['/guide', '萌新指南'], ['/search', '搜索'],
 ];
+const here = (Astro.url.pathname.replace(/\/+$/, '') || '/');
+const isActive = (href: string) => {
+  const target = sitePath(href).replace(/\/+$/, '') || '/';
+  return href === '/' ? here === target : here.startsWith(target);
+};
 ---
 <html lang="zh-CN">
   <head>
@@ -15,44 +21,76 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · 提瓦特旅行历程</title>
     <script is:inline>document.documentElement.dataset.showSpoilers = localStorage.getItem('showSpoilers') === '1' ? '1' : '0';</script>
+    <ClientRouter />
     <Analytics />
   </head>
   <body class="bg-teyvat text-white font-sans">
     <div class="gi-streaks" aria-hidden="true"><span></span><span></span><span></span></div>
-    <header class="gi-header flex flex-wrap items-center gap-x-7 gap-y-2 px-7 py-3.5">
-      <a href={sitePath('/')} class="flex items-center gap-2 text-lg font-semibold tracking-wider text-gold">
-        <span class="text-sm opacity-80">✦</span>提瓦特旅行历程
-      </a>
-      <nav class="flex flex-wrap gap-5 text-sm">
-        {nav.map(([href, label]) => <a href={sitePath(href)} class="nav-link">{label}</a>)}
-      </nav>
-      <button id="spoiler-toggle" role="switch" class="title-bar glow-hover ml-auto px-3.5 py-1.5 text-sm font-semibold"></button>
+    <header class="gi-header">
+      <div class="flex flex-wrap items-center gap-x-5 px-4 pt-2.5 md:flex-nowrap md:gap-x-7 md:px-7 md:py-3.5">
+        <a href={sitePath('/')} class="gi-brand flex shrink-0 items-center gap-2 pb-2.5 text-base font-semibold tracking-wider md:pb-0 md:text-lg">
+          <span class="text-sm opacity-80">✦</span>提瓦特旅行历程
+        </a>
+        <nav class="gi-scroll-x order-last -mx-4 flex w-full flex-nowrap gap-5 overflow-x-auto px-4 pb-2 text-sm md:order-none md:mx-0 md:w-auto md:gap-5 md:overflow-visible md:px-0 md:pb-0" aria-label="主导航">
+          {nav.map(([href, label]) => (
+            <a href={sitePath(href)} class={`nav-link shrink-0${isActive(href) ? ' is-current' : ''}`}
+               aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <button id="spoiler-toggle" role="switch" class="gi-switch glow-hover mb-2.5 ml-auto shrink-0 px-3 py-1.5 text-xs md:mb-0 md:px-4 md:py-1.5 md:text-sm"></button>
+      </div>
     </header>
     <script is:inline>
+      /* View Transitions 换页后 body 会整体替换：用事件委托 + astro:page-load 同步，脚本本身只执行一次 */
       (function () {
-        var btn = document.getElementById('spoiler-toggle');
-        if (!btn) return;
         function sync() {
+          var btn = document.getElementById('spoiler-toggle');
+          if (!btn) return;
           var on = document.documentElement.dataset.showSpoilers === '1';
           btn.textContent = on ? '☾ 隐藏剧透内容' : '☀ 显示剧透内容';
           btn.setAttribute('aria-checked', on ? 'true' : 'false');
         }
-        sync();
-        btn.addEventListener('click', function () {
+        document.addEventListener('click', function (event) {
+          var btn = event.target && event.target.closest ? event.target.closest('#spoiler-toggle') : null;
+          if (!btn) return;
           var on = document.documentElement.dataset.showSpoilers !== '1';
           document.documentElement.dataset.showSpoilers = on ? '1' : '0';
           localStorage.setItem('showSpoilers', on ? '1' : '0');
-          sync();
         });
         new MutationObserver(sync).observe(document.documentElement, {
           attributes: true, attributeFilter: ['data-show-spoilers'],
         });
+        document.addEventListener('astro:page-load', sync);
+        sync();
+      })();
+    </script>
+    <script is:inline>
+      /* 入场浮现：.gi-reveal 进入视口后逐个显现；无 JS 或 reduced-motion 时内容直接可见 */
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('reveal-ready');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+        function collect() {
+          document.querySelectorAll('.gi-reveal:not(.is-revealed)').forEach(function (el) {
+            observer.observe(el);
+          });
+        }
+        document.addEventListener('astro:page-load', collect);
+        collect();
       })();
     </script>
     <main class="relative z-10" data-pagefind-body>
       <slot />
     </main>
     <footer class="relative z-10 px-6 py-8 text-center text-xs text-white/50">
+      <div class="gi-footer-rule" aria-hidden="true">◆ ◆ ◆</div>
       本站为非营利性同人导航站 · 游戏素材与视频版权归米哈游所有 · 视频均跳转 B 站原页面观看
     </footer>
   </body>

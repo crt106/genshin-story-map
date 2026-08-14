@@ -2,36 +2,42 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { sitePath } from '@/lib/site-path';
 const entries = [
-  ['/timeline', '剧情总览', '全版本编年轴 · 版本PV与角色演示入口'],
-  ['/connections', '关联网络', '人物 · 任务 · 伏笔 的关系图谱'],
-  ['/guide', '萌新指南', '这个站怎么用、什么顺序玩'],
+  ['/timeline', '剧情总览', '❖', '全版本编年轴 · 版本PV与角色演示入口'],
+  ['/connections', '关联网络', '✦', '人物 · 任务 · 伏笔 的关系图谱'],
+  ['/guide', '萌新指南', '◆', '这个站怎么用、什么顺序玩'],
 ];
 ---
 <BaseLayout title="首页">
-  <section class="mx-auto max-w-3xl px-6 pb-20 pt-24 text-center">
-    <p class="text-sm tracking-[0.5em] text-white/50">GENSHIN STORY JOURNEY</p>
-    <h1 class="mt-3 text-5xl font-semibold tracking-widest text-gold drop-shadow-[0_0_24px_rgba(226,181,99,0.35)]">
+  <section class="mx-auto max-w-3xl px-6 pb-20 pt-16 text-center md:pt-24">
+    <div class="gi-reveal">
+      <div class="hero-emblem" aria-hidden="true">✦</div>
+    </div>
+    <p class="gi-reveal mt-7 text-sm tracking-[0.5em] text-white/50" style="--reveal-delay: 80ms">GENSHIN STORY JOURNEY</p>
+    <h1 class="hero-title gi-reveal mt-3 text-4xl font-semibold tracking-widest text-gold md:text-5xl" style="--reveal-delay: 160ms">
       提瓦特旅行历程
     </h1>
-    <div class="mx-auto mt-5 flex max-w-xs items-center gap-3 text-gold/70" aria-hidden="true">
+    <div class="gi-reveal mx-auto mt-5 flex max-w-xs items-center gap-3 text-gold/70" aria-hidden="true" style="--reveal-delay: 240ms">
       <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/60"></span>
       <span class="text-xs">◆</span>
       <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/60"></span>
     </div>
-    <p class="gi-subtitle mt-5 text-[15px] leading-relaxed opacity-90">
+    <p class="gi-subtitle gi-reveal mt-5 text-[15px] leading-relaxed opacity-90" style="--reveal-delay: 300ms">
       《原神》全版本剧情游玩 / 观看顺序导航<br />先看什么 PV · 做什么任务 · 通关后看什么
     </p>
     <div class="mt-12 grid gap-4 sm:grid-cols-3">
-      {entries.map(([href, title, desc]) => (
-        <a href={sitePath(href)} class="glow-hover block">
-          <div class="gi-frame p-1.5">
-            <span class="corner-b"></span>
-            <div class="title-bar px-4 py-3 text-left">
-              <div class="font-semibold tracking-wide">{title}</div>
+      {entries.map(([href, title, icon, desc], idx) => (
+        <div class="gi-reveal" style={`--reveal-delay: ${360 + idx * 90}ms`}>
+          <a href={sitePath(href)} class="glow-hover block">
+            <div class="gi-frame p-1.5">
+              <span class="corner-b"></span>
+              <div class="title-bar flex items-center gap-3 px-4 py-3 text-left">
+                <span class="home-entry-icon shrink-0" aria-hidden="true"><span>{icon}</span></span>
+                <div class="font-semibold tracking-wide">{title}</div>
+              </div>
             </div>
-          </div>
-          <p class="gi-subtitle mt-1 px-2 text-xs opacity-80">{desc}</p>
-        </a>
+            <p class="gi-subtitle mt-1.5 px-[22px] text-xs opacity-80">{desc}</p>
+          </a>
+        </div>
       ))}
     </div>
   </section>

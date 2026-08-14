@@ -41,7 +41,7 @@ export function Spoilered({ spoiler, children }: { spoiler: boolean; children: R
   const { show } = useSpoiler();
   const blurred = spoiler && !show;
   return (
-    <div className={blurred ? 'spoiler-blur' : ''} aria-hidden={blurred}>
+    <div className={blurred ? 'spoiler-blur' : ''} aria-hidden={blurred} inert={blurred}>
       {children}
     </div>
   );

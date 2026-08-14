@@ -20,9 +20,9 @@ const prev = allVersions[idx - 1]; const next = allVersions[idx + 1];
   <div class="relative">
     <div class="pointer-events-none absolute inset-x-0 top-3 z-20 flex items-start justify-center gap-8">
       {prev && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={sitePath(`/versions/${prev.id}`)} title={`${prev.id} ${prev.data.name}`}>❮</a>}
-      <div class="gi-tab pointer-events-auto min-w-64">
+      <div class="gi-tab pointer-events-auto min-w-64" transition:name="version-tab">
         <div class="text-base font-semibold tracking-widest">{version.id} {version.data.name}</div>
-        <div class="mt-0.5 text-xs text-[#9a8a64]">{version.data.chapter}</div>
+        <div class="mt-1 text-xs text-ink-soft">{version.data.chapter}</div>
       </div>
       {next && <a class="gi-chevron pointer-events-auto mt-2 text-2xl" href={sitePath(`/versions/${next.id}`)} title={`${next.id} ${next.data.name}`}>❯</a>}
     </div>

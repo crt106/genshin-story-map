@@ -12,9 +12,9 @@ const { bv, title, cover, label, spoiler = false } = Astro.props;
         ? <img src={sitePath(cover)} alt={title ?? label} class="gi-media h-[135px] w-full object-cover" loading="lazy" />
         : <div class="gi-media gi-placeholder flex h-[135px] w-full items-center justify-center text-3xl">▶</div>}
     </div>
-    <div class="title-bar mx-1.5 flex items-center gap-1.5 px-2.5 py-1.5 text-xs">
+    <div class="title-bar mx-1.5 flex items-center gap-2 px-3 py-1.5 text-xs">
       <span class="gi-badge shrink-0">{label}</span>
-      <span class="relative z-10 truncate font-semibold">{title ?? bv}</span>
+      <span class="relative z-10 min-w-0 flex-1 truncate font-semibold">{title ?? bv}</span>
     </div>
   </div>
 </a>

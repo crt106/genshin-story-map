@@ -4,10 +4,24 @@ import Search from 'astro-pagefind/components/Search.astro';
 ---
 <BaseLayout title="搜索">
   <div class="mx-auto max-w-3xl px-6 py-10">
-    <h1 class="mb-6 text-3xl font-semibold text-gold">全站搜索</h1>
+    <h1 class="gi-page-title mb-6 text-3xl">全站搜索</h1>
     <Search id="search" className="pagefind-ui" uiOptions={{ showImages: false, translations: { placeholder: '搜索任务 / 人物 / 伏笔…' } }} />
   </div>
 </BaseLayout>
 <style is:global>
-  .pagefind-ui { --pagefind-ui-primary: #d9b96a; --pagefind-ui-text: #fff; --pagefind-ui-background: rgba(255,255,255,.08); }
+  .pagefind-ui {
+    --pagefind-ui-primary: #d9b96a;
+    --pagefind-ui-text: #fff;
+    --pagefind-ui-background: rgba(255, 255, 255, 0.08);
+    --pagefind-ui-border: 1px solid rgba(226, 181, 99, 0.35);
+    --pagefind-ui-border-radius: 6px;
+    --pagefind-ui-image-border-radius: 4px;
+    --pagefind-ui-tag: rgba(226, 181, 99, 0.16);
+  }
+  .pagefind-ui .pagefind-ui__search-input {
+    box-shadow: 0 6px 22px rgba(12, 14, 46, 0.4);
+  }
+  .pagefind-ui .pagefind-ui__result-title .pagefind-ui__result-link {
+    text-decoration-color: rgba(226, 181, 99, 0.5);
+  }
 </style>
